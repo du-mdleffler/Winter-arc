@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter rowing training plan</title>
+<meta name="claude:search" content="A personal rowing training dashboard for a four-week winter block aimed at a faster 5,000 m ergometer time. Shows today's session, a colour-coded calendar, detailed erg, water, gym and running workouts, completion tracking with a training log, progress charts and a stretching and mobility library. Clean white and navy layout with red accents, like an endurance coaching app or training log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1118);--panel:light-dark(#f4f5f7,#141b24);--panel2:light-dark(#eceef2,#1b2430);
+--ink:light-dark(#0d1a2b,#e7ebf0);--mute:light-dark(#5a6676,#9aa6b5);--line:light-dark(#e1e5ea,#26303c);
+--navy:light-dark(#0b2a5b,#0b2a5b);--navyT:light-dark(#0b2a5b,#9db8e8);--red:light-dark(#c8102e,#ff5b6f);
+--c-hard:light-dark(#c8102e,#ff5b6f);--c-steady:light-dark(#2456a6,#6b9be0);--c-gym:light-dark(#3c4757,#aab4c2);
+--c-water:light-dark(#0e7490,#41b4cf);--c-run:light-dark(#9a6700,#d9a441);--c-recovery:light-dark(#8797ad,#7d8ea6);--c-rest:light-dark(#c9cfd8,#3a4452)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-stretch:108%;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+h2{font-size:clamp(22px,3vw,28px);font-weight:750;margin-bottom:14px}
+h3{font-size:20px;font-weight:700}
+a{color:var(--navyT)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* header */
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.brand{font-weight:800;font-stretch:112%;letter-spacing:-.01em;white-space:nowrap;color:#fff;text-decoration:none}
+.brand i{font-style:normal;color:#ff8394}
+nav.tabs{display:flex;gap:4px;margin-left:auto}
+nav.tabs a{color:#c9d5ea;text-decoration:none;padding:8px 12px;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav.tabs a.on{color:#fff;border-color:#ff5b6f}
+main{padding:28px 0 60px}
+@media(max-width:760px){
+ nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--navy);justify-content:space-around;padding:4px 4px calc(4px + env(safe-area-inset-bottom));margin:0;z-index:30;border-top:1px solid #1d3c72}
+ nav.tabs a{font-size:12px;padding:12px 4px;flex:1;text-align:center;border-bottom:0;border-top:3px solid transparent}
+ nav.tabs a.on{border-color:#ff5b6f}
+ main{padding-bottom:100px}
+}
+/* generic */
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.panel{background:var(--panel);padding:20px;border-radius:4px}
+.card{border:1px solid var(--line);border-radius:4px;padding:20px;background:var(--bg)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:600px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{margin-top:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);border-radius:4px;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.ghost{background:transparent}
+.kpi b{display:block;font-size:clamp(28px,4vw,38px);font-weight:800;font-stretch:108%;line-height:1.05}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi b em{font-style:normal;color:var(--red)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;padding:2px 8px 2px 6px;border-radius:3px;background:var(--panel2);white-space:nowrap}
+.chip::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c)}
+.t-hard{--c:var(--c-hard)}.t-steady{--c:var(--c-steady)}.t-gym{--c:var(--c-gym)}.t-water{--c:var(--c-water)}.t-run{--c:var(--c-run)}.t-recovery{--c:var(--c-recovery)}.t-rest{--c:var(--c-rest)}
+.load{font-size:13px;font-weight:700;padding:3px 8px;border-radius:3px;white-space:nowrap;border:1px solid currentColor}
+.l-hard{color:var(--red)}.l-mod{color:var(--navyT)}.l-low{color:var(--c-steady)}.l-rec{color:var(--mute)}.l-rest{color:var(--mute);border-style:dashed}
+.bar{height:8px;background:var(--panel2);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--navyT)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:18px;color:var(--mute);max-width:60ch;margin:10px 0 0}
+.strip{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;margin-top:22px}
+.strip a{display:block;height:44px;background:var(--c);border-radius:2px;position:relative;opacity:.92}
+.strip a.t-rest{background:transparent;border:1.5px dashed var(--c-rest)}
+.strip a.past{opacity:.35}.strip a.dn{opacity:1}
+.strip a.dn::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff}
+.strip a.today{outline:3px solid var(--ink);outline-offset:2px;opacity:1}
+.stripax{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.weeks{display:grid;grid-template-columns:9fr 7fr 7fr 7fr;gap:3px;margin-top:8px;font-size:13px}
+.weeks div{border-top:2px solid var(--navyT);padding-top:4px;color:var(--mute)}
+.weeks div b{color:var(--ink);display:block;font-size:13px}
+.today-card{border-top:4px solid var(--red)}
+.srow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.srow:first-of-type{border-top:0}
+.srow .sw{width:6px;align-self:stretch;background:var(--c);border-radius:2px;flex:none}
+.srow h4{margin:0;font-size:17px}
+.srow p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.tick{margin-left:auto;flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);font-weight:800;font-size:18px;color:var(--mute)}
+.tick.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 12px;margin:12px 0 18px}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .hd{font-size:13px;color:var(--mute);font-weight:600;padding:0 4px}
+.cal a{display:flex;flex-direction:column;min-height:84px;padding:6px 7px;border:1px solid var(--line);border-radius:3px;text-decoration:none;color:var(--ink);background:var(--bg);border-top:5px solid var(--c);position:relative}
+.cal a.t-rest{border-top-style:dashed}
+.cal a .n{font-weight:750;font-size:15px}
+.cal a .lb{font-size:12px;color:var(--mute);line-height:1.25;margin-top:2px}
+.cal a.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.cal a.dn .n::after{content:" ✓";color:var(--navyT)}
+.cal a.away{background:var(--panel)}
+.cal a .ab{display:none;font-size:11px;color:var(--mute);margin-top:auto}
+.cal .blank{min-height:84px}
+.cal a.sel{border-left:1px solid var(--navyT);border-right:1px solid var(--navyT);border-bottom:2px solid var(--navyT)}
+@media(max-width:600px){.cal a,.cal .blank{min-height:58px}.cal a .lb{display:none}.cal a .ab{display:block}}
+.wkbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:30px 0 12px}
+.wkbar h2{margin:0;flex:1 1 240px}
+.daylist{display:grid;gap:10px}
+.dayc{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:start;padding:16px;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:3px;text-decoration:none;color:var(--ink)}
+.dayc.t-rest{border-left-style:dashed}
+.dayc .dd b{display:block;font-size:20px;font-weight:800}
+.dayc .dd span{font-size:13px;color:var(--mute)}
+.dayc ul{list-style:none;margin:0;padding:0}
+.dayc li{font-size:15px;margin:2px 0}
+.dayc li small{color:var(--mute)}
+.dayc .ok{color:var(--navyT);font-weight:700}
+@media(max-width:600px){.dayc{grid-template-columns:minmax(0,1fr) auto}.dayc .dd{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}.dayc .dd b{font-size:17px}}
+/* day view */
+.dayhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.pager{display:flex;gap:8px}
+.daynote{border-left:3px solid var(--navyT);padding:4px 0 4px 14px;margin:16px 0 24px;max-width:75ch}
+.sess{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:4px;padding:22px;margin-bottom:22px}
+.sh{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+.sh h3{font-size:clamp(22px,3vw,28px);margin:8px 0 4px}
+.cat{font-size:14px;color:var(--mute);font-weight:600}
+.meta{margin:0;color:var(--mute);font-size:15px}
+.done{min-height:44px;padding:0 18px;border:1.5px solid var(--navyT);color:var(--navyT);background:transparent;border-radius:4px;font-weight:700}
+.done.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.obj{font-size:17px;max-width:75ch}
+.targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0}
+.targets div{background:var(--panel);padding:10px 12px}
+.targets dt{font-size:13px;color:var(--mute);font-weight:600}
+.targets dd{margin:2px 0 0;font-size:15px;font-weight:600}
+.pace{color:var(--red);font-weight:750;white-space:nowrap}
+.pace small{font-weight:500;color:var(--mute)}
+.blk{margin-top:22px}
+.blk h4{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:6px}
+.blk ul{margin:0;padding-left:20px}.blk li{margin:4px 0}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.steps li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 16px;padding:10px 12px;background:var(--panel);border-left:4px solid var(--red)}
+.steps li.r{background:transparent;border-left:4px dotted var(--c-recovery);padding-block:6px}
+.steps li b{font-weight:700}
+@media(max-width:600px){.steps li{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:650}
+td.nw{white-space:nowrap;font-weight:650}
+details.x{border:1px solid var(--line);border-radius:3px;margin-top:12px}
+details.x>summary{cursor:pointer;padding:12px 14px;font-weight:650;min-height:44px;list-style-position:inside}
+details.x>div{padding:0 14px 14px}
+details.alt{border-color:var(--c-water);border-width:1.5px}
+details.alt .sess{border-top-width:3px;margin:8px 0 0}
+.mobex{display:grid;gap:10px}
+.mobex div{display:grid;grid-template-columns:minmax(0,220px) 110px minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.mobex div:first-child{border-top:0}
+.mobex b{font-weight:700}.mobex .dose{font-weight:650;color:var(--red)}
+.mobex p{margin:0}.mobex p em{font-style:normal;color:var(--mute)}
+@media(max-width:700px){.mobex div{grid-template-columns:minmax(0,1fr) auto}.mobex p{grid-column:1/-1}}
+.logf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.logf label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:var(--bg);width:100%}
+textarea{min-height:70px}
+.logf .full{grid-column:1/-1}
+/* charts */
+.chart{display:grid;gap:10px}
+.crow{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;gap:12px;align-items:center;font-size:14px}
+.crow .tr{position:relative;height:22px;background:var(--panel2);border-radius:2px}
+.crow .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--c-recovery);opacity:.45;border-radius:2px}
+.crow .tr i+i{background:var(--navyT);opacity:1;top:5px;bottom:5px}
+.crow .v{text-align:right;font-weight:650}
+.cons{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px}
+.cons span{height:28px;border-radius:2px;background:var(--panel2)}
+.cons span.dn{background:var(--navyT)}.cons span.pt{background:var(--c-hard);opacity:.55}.cons span.ms{background:transparent;border:1.5px solid var(--c-hard)}.cons span.rs{background:transparent;border:1.5px dashed var(--c-rest)}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.lgd i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.subnav a{padding:10px 14px;border:1px solid var(--line);border-radius:3px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;min-height:44px}
+.subnav a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.checks li{margin:6px 0;list-style:none}.checks{padding:0}
+.checks li::before{content:"✓";color:var(--navyT);font-weight:800;margin-right:8px}
+.checks li.f::before{content:"✕";color:var(--red)}
+.prog{display:grid;gap:6px}
+.prog div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.prog i{display:block;height:24px;background:var(--c);border-radius:2px;color:#fff;font-style:normal;font-size:12px;font-weight:700;padding:3px 6px;white-space:nowrap;overflow:hidden}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;font-weight:600;z-index:50;display:none}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.confirm.on{display:flex}
+foot{display:block}
+@media (prefers-reduced-motion:no-preference){.btn,.tick,.done{transition:background .15s,color .15s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#dashboard">Winter block <i>5k</i></a>
+<nav class="tabs" aria-label="Sections">
+<a href="#dashboard" data-v="dashboard">Today</a>
+<a href="#calendar" data-v="calendar">Calendar</a>
+<a href="#progress" data-v="progress">Progress</a>
+<a href="#mobility" data-v="mobility">Mobility</a>
+<a href="#zones" data-v="zones">Zones &amp; plan</a>
+</nav></div></header>
+<main><div class="wrap" id="app"><p>Loading training plan…</p></div></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+/* ================= PROGRAMME DATA ================= */
+const START='2026-12-12', END='2027-01-10';
+const TYPES={hard:'Hard session',steady:'Steady state',gym:'Gym',water:'Water',run:'Running',recovery:'Recovery',rest:'Complete rest'};
+const LOADS={hard:['Hard day','l-hard'],mod:['Moderate day','l-mod'],low:['Low-intensity day','l-low'],rec:['Active recovery','l-rec'],rest:['Complete rest','l-rest']};
+const WEEKS=[
+ {n:1,from:0,to:8,name:'Base & benchmark',dates:'12–20 Dec',focus:'Establish aerobic rhythm at the 2:08 reference, set a 30′ r20 benchmark that calibrates every harder session, and introduce threshold work. Three strength sessions build the foundation.'},
+ {n:2,from:9,to:15,name:'Christmas: maintain & absorb',dates:'21–27 Dec',focus:'One quality erg session before travel, then a reduced-load week of running and bodyweight conditioning. No erg from 22 to 28 December. Doubles as a planned recovery week so you return fresh.'},
+ {n:3,from:16,to:22,name:'Rebuild & extend',dates:'28 Dec – 3 Jan',focus:'Return to the erg with easy volume, then lengthen threshold work to 36′ and complete the full 5,000 m at target pace in broken reps.'},
+ {n:4,from:23,to:29,name:'5k development & test',dates:'4–10 Jan',focus:'Longest steady piece, the biggest 5k-pace session (6,000 m at pace), then reduced strength and a primer before the 5,000 m time trial on Saturday 9 January.'}
+];
+/* Session library. Tokens: {UT2} {UT1} {AT} {K5} {P:+a:+b} pace; {hUT2} {hUT1} {hAT} {hK5} heart rate */
+const S={
+'ut2-60':{title:'Opening steady state — 60′ UT2',cat:'UT2 · Steady state',type:'steady',mode:'erg',mins:75,ergM:16500,
+ dur:'60′ continuous + warm-up and cool-down (≈75′)',
+ obj:'Start the block with a controlled aerobic stimulus and learn exactly what your 2:08 reference feels like on fresh legs. Long, low-intensity rowing builds the capillary and mitochondrial base that every faster 5k is built on.',
+ tg:[['Pace','{UT2}'],['Stroke rate','18–20 spm'],['Effort','RPE 3–4 — full sentences possible'],['Heart rate','{hUT2}']],
+ wu:['Dynamic warm-up routine (8′) — see below','10′ easy rowing: 3′ arms and body only at r18, 3′ half slide, 4′ full slide building to UT2 pace'],
+ main:[['60′ continuous at r18–20','{UT2}. First 10′ at the slow end of the range, then settle around your reference. Hold the split through stroke length, not by lifting the rate.']],
+ rest:'None — continuous. If you must stop (drink, toilet), keep it under 60 s and rejoin at the same split.',
+ cd:['5′ very easy at r16–18, RPE 2','Post-erg stretching (8–10′)'],
+ notes:['If heart rate drifts more than about 10 bpm across the hour, or breathing becomes laboured, ease to the slow end of the range. The reference is a ceiling, not a target to defend.','Ratio: recovery roughly twice as long as the drive. Sit tall at the finish and let the hands lead the body over.','Set drag factor 110–125 (check on the monitor’s menu) and keep it the same all block so splits are comparable.','Log your average split and average heart rate — the same pace at a lower heart rate later in the block is the clearest sign of aerobic progress.'],
+ mob:['dyn','erg']},
+'water-long':{title:'Long steady technical outing',cat:'Water · UT2',type:'water',mode:'water',mins:95,ergM:0,alt:'ut2-2x30',
+ dur:'75–90′ on the water (≈95′ including land warm-up)',
+ obj:'Accumulate low-intensity volume in the boat while grooving the habits that make erg fitness move a boat: timing at the catch, length and letting the boat run between strokes.',
+ tg:[['Stroke rate','18–20 spm'],['Effort','RPE 3–4'],['Heart rate','{hUT2}'],['Pace','By feel and heart rate — boat splits vary with crew and conditions']],
+ wu:['Dynamic warm-up on land (8′)','10′ progressive build on the water: arms only → arms and body → half slide → full slide, 2′ each, then 2′ full slide firm pressure'],
+ main:[['Block 1 — 25′ steady r18','Clean, square-blade entry. Catch with the legs, not the shoulders. Feel the boat run on the recovery.'],['Turn, 2–3′ easy','','r'],['Block 2 — 25′ steady r20','Suspension: hang off the handle through the drive and keep the boat level at the finish.'],['Turn, 2–3′ easy','','r'],['Block 3 — 15–25′ steady r18–20','Include 5 × 10 strokes with a pause at body-over to set body preparation before the slide; continuous rowing between sets.']],
+ rest:'Stop only to turn. Keep moving to stay warm.',
+ cd:['5′ light paddle, arms and body','Post-erg stretching on land within 15′ of landing'],
+ notes:['This is aerobic volume. If crew or conditions push the effort up, stay disciplined with rate and pressure.','In a crew boat, agree the rate cap before you push off.','Cold weather: wear layers you can remove and get dry and warm within 10′ of landing — getting chilled after a session slows recovery.','If the water is unsafe (flooding, ice, high stream), do the erg alternative below at the same time of day.'],
+ mob:['dyn','erg']},
+'ut2-2x30':{title:'Broken steady state 2 × 30′',cat:'UT2 · Steady state',type:'steady',mode:'erg',mins:75,ergM:16000,
+ dur:'2 × 30′ + warm-up and cool-down (≈75′)',
+ obj:'Steady aerobic volume in two blocks: easier to keep the quality high, and the second block shows how well you hold form and heart rate when fatigued.',
+ tg:[['Pace','{UT2}'],['Stroke rate','18, then 20'],['Effort','RPE 3–4'],['Heart rate','{hUT2}']],
+ wu:['Dynamic warm-up (8′)','8′ easy at r18 building to UT2 pace','3 × 10 firm strokes on each minute in the last 3′'],
+ main:[['30′ at r18','{UT2}, slower end. Focus on length: full compression without over-reaching at the catch.'],['3′ easy paddle','Drink. Stay on the erg.','r'],['30′ at r20','Same pressure, two more strokes per minute: expect 1–2 s/500 m quicker. The second half should be no slower than the first.']],
+ rest:'3′ light paddle between blocks.',
+ cd:['5′ very easy','Post-erg stretching'],
+ notes:['Compare heart rate at the end of each block at the same split. A rise of less than 5 bpm is good aerobic control.','When this replaces a water session, row it at the time you would have been on the water so the week stays balanced.'],
+ mob:['dyn','erg']},
+'ut2-broken':{title:'Progressive aerobic 3 × 20′',cat:'UT2 → UT1 · Broken aerobic',type:'steady',mode:'erg',mins:78,ergM:17000,
+ dur:'3 × 20′ + warm-up and cool-down (≈78′)',
+ obj:'Aerobic volume with a gradual rate and pace progression. Teaches you to add speed through rate while staying relaxed — without tipping into threshold the day before the benchmark.',
+ tg:[['Pace','{P:+2:+4} → {P:-1:+1} → {P:-5:-3}'],['Stroke rate','18 → 20 → 22'],['Effort','RPE 3 → 4 → 5'],['Heart rate','{hUT2} rising to {hUT1}']],
+ wu:['Dynamic warm-up (8′)','8′ easy at r18, last 2′ at UT2 pace'],
+ main:[['20′ at r18','{P:+2:+4} — easy, long and relaxed.'],['2′ easy paddle','','r'],['20′ at r20','{P:-1:+1} — around your steady reference.'],['2′ easy paddle','','r'],['20′ at r22','{P:-5:-3} (UT1). Pressure up slightly; do not let the rate run above 22.']],
+ rest:'2′ easy paddle between blocks.',
+ cd:['5′ easy r18','Post-erg stretching'],
+ notes:['Tomorrow is the benchmark. Finish feeling you had plenty in reserve. If block 3 reaches RPE 6, hold block-2 pace instead.','Add rate with quicker hands away and a sharper catch — never by rushing up the slide.'],
+ mob:['dyn','erg']},
+'bench':{title:'30′ rate-20 benchmark',cat:'Benchmark · Threshold',type:'hard',mode:'erg',mins:60,ergM:12000,test:1,
+ dur:'30′ continuous at rate 20 + 25′ warm-up and cool-down (≈60′)',
+ obj:'Measure your current aerobic power at a capped rate. Your average split calibrates the threshold and 5k-pace targets for the rest of the block (enter it on the Zones page). The rate cap forces speed to come from power per stroke — the quality that converts directly into 5k speed.',
+ tg:[['Stroke rate','20 spm — capped. 19–20 all the way; 21 only in the final minute'],['Starting pace','{P:-8:-6} as a starting guide, then by feel'],['Effort','RPE 8 by the end'],['Heart rate','Expect to finish around {hAT}']],
+ wu:['Dynamic warm-up (8′)','10′ easy at r18–20, UT2','3 × 1′ at r20 at intended benchmark pace, 1′ easy between','3′ easy, then 2′ complete rest. Set the monitor: Just Row or 30:00 single time.'],
+ main:[['0–10′','Settle. Row 1–2 s/500 m slower than you think you can hold. Lock the rate at 20.'],['10–20′','Hold the pace. Long, heavy strokes; breathe rhythmically, two breaths per stroke.'],['20–25′','Bring the split down by 1 s if you can.'],['25–30′','Empty the tank at rate 20 — no higher than 21 in the last minute.']],
+ rest:'None — continuous.',
+ cd:['10′ easy at r18, UT2 or slower — do not skip','Post-erg stretching'],
+ notes:['Record total metres and average split, then enter the metres on the Zones page. Threshold and 5k paces across the plan update automatically.','The classic error is going out too fast. A first 5′ that is 2 s too quick costs far more at the end.','Have water, a towel and a fan ready.'],
+ mob:['dyn','erg']},
+'run-easy':{title:'Easy aerobic run',cat:'Running · Aerobic',type:'run',mode:'run',mins:52,ergM:0,
+ dur:'35–40′ running + warm-up and stretch (≈52′)',
+ obj:'Aerobic work with a different movement pattern: keeps the cardiovascular stimulus while giving the rowing muscles a break.',
+ tg:[['Effort','RPE 3–4 — conversational'],['Heart rate','{hUT2}. Running heart rate usually sits 5–10 bpm above rowing at the same effort: use the upper end.'],['Pace','By feel. Walk short hills if heart rate climbs above range.']],
+ wu:['5′ brisk walk','Dynamic warm-up (8′)'],
+ main:[['35–40′ easy run','Flat or gently rolling route. Relaxed shoulders, quick light steps (around 170–180 per minute), avoid over-striding.']],
+ rest:'None.',
+ cd:['3–5′ walk','Post-run stretching (8′)'],
+ notes:['Running adds impact that rowing does not. Shin or Achilles soreness means cut to 30′ or swap for a brisk walk.','If you have not run regularly in the last month, use 5′ run / 1′ walk blocks.'],
+ mob:['dyn','run']},
+'gymA':{title:'Strength A — legs and pull',cat:'Strength · Maximum strength',type:'gym',mode:'gym',mins:65,ergM:0,
+ dur:'≈65′ including warm-up',
+ obj:'Build lower-body force and horizontal pulling strength: the force behind every drive. Heavy weights, low repetitions, full rest — strength, not fatigue.',
+ tg:[['Load','RPE 7–8 on main lifts (2–3 reps in reserve)'],['Tempo','2–3 s lowering, drive up with intent'],['Rest','As listed — do not rush']],
+ wu:['5′ easy erg or bike','Dynamic warm-up (8′)','Ramp-up sets for squat: bar × 10, ~50% × 5, ~70% × 3'],
+ ex:[['Back squat (or front squat)','4 × 5','2–3′','Brace before each rep; sit between the hips. Depth: hip crease below knee if mobility allows.'],['Romanian deadlift','3 × 8','2′','Hinge with soft knees, bar close to legs; feel the hamstrings lengthen and stop before the back rounds.'],['Bench pull or seal row','4 × 6','2′','Pull to the sternum and squeeze the shoulder blades — the finish position under load.'],['Bulgarian split squat','3 × 8 each leg','90 s','Front shin near vertical; control the lowering.'],['Pallof press','3 × 10 each side','60 s','Resist rotation; ribs down, glutes on.'],['Side plank','3 × 30–40 s each side','45 s','Straight line from head to heel.']],
+ cd:['5′ easy cardio','Post-erg stretching, extra time on hips and hamstrings'],
+ notes:['Progression: add 2.5–5 kg to squat and row once all sets are completed at RPE 7 or below.','If tomorrow is a key erg session, drop the last squat set.','After the Christmas week, start at about 85% of the loads used on 12 December.'],
+ mob:['dyn','erg']},
+'gymB':{title:'Strength B — posterior chain',cat:'Strength · Posterior chain & injury prevention',type:'gym',mode:'gym',mins:65,ergM:0,
+ dur:'≈65′ including warm-up',
+ obj:'Strengthen the hips, hamstrings and back extensors that link leg drive to the handle and protect the lower back under long erg volume.',
+ tg:[['Load','RPE 7 on deadlifts — technique over load'],['Tempo','Controlled; pause briefly at the top of hip thrusts'],['Rest','As listed']],
+ wu:['5′ easy erg or bike','Dynamic warm-up (8′)','Ramp-up deadlift: 2 × 5 light'],
+ ex:[['Trap-bar deadlift','4 × 5','2–3′','Push the floor away — legs first, then hips: the same sequence as the drive.'],['Barbell hip thrust','3 × 8','2′','Chin tucked, ribs down; 1 s squeeze at the top.'],['Single-leg RDL (dumbbell)','3 × 8 each leg','60 s','Square hips; reach long through the back heel.'],['Pull-ups or lat pull-down','4 × 6–8','2′','Full hang to chest; control the lowering.'],['Nordic hamstring curl (eccentric)','3 × 4–5','2′','Lower as slowly as possible; catch yourself with your hands. Start with 3 × 3 the first time.'],['Back extension','3 × 12','60 s','Neutral spine; hinge from the hips; hold 1 s at the top.'],['Dead bug','3 × 8 each side','45 s','Lower back stays on the floor; exhale fully on each extension.']],
+ cd:['5′ easy cardio','Post-erg stretching'],
+ notes:['Nordic curls cause soreness for the first couple of sessions — start conservatively.','Keep deadlifts at RPE 7: the goal is a robust back for heavy erg weeks, not a max.'],
+ mob:['dyn','erg']},
+'gymC':{title:'Strength C — upper body and trunk',cat:'Strength · Upper body, trunk & robustness',type:'gym',mode:'gym',mins:55,ergM:0,
+ dur:'≈55′ including warm-up',
+ obj:'Balance the pulling volume of rowing, strengthen the trunk and protect shoulders and ribs — with no heavy leg loading, so it sits safely near key erg days.',
+ tg:[['Load','RPE 7'],['Tempo','Controlled, full range'],['Legs','No heavy leg work in this session']],
+ wu:['5′ easy erg or bike','Dynamic warm-up (8′)'],
+ ex:[['Bench press or dumbbell press','3 × 8','2′','Pushing work balances all the pulling and protects the shoulders.'],['Single-arm dumbbell row','3 × 10 each side','90 s','Pull the elbow to the hip; no torso twist.'],['Half-kneeling landmine press','3 × 8 each side','90 s','Squeeze the glute of the down knee; press up and slightly forward.'],['Face pull','3 × 15','60 s','Pull to forehead, elbows high, thumbs back.'],['Farmer’s carry','4 × 30 m','60 s','Tall posture, heavy grip, slow steps.'],['Hollow body hold','3 × 20–30 s','45 s','Lower back pressed down; shorten levers if it lifts.'],['Copenhagen plank (short lever)','3 × 15–20 s each side','45 s','Adductor strength — protects groin and pelvis.'],['Band external rotation','2 × 15 each side','30 s','Elbow pinned to side; slow.']],
+ cd:['Post-erg stretching (lats and shoulders)'],
+ notes:['Rowers are prone to rib stress injuries in high-volume periods. Sharp, localised pain on the side of the ribs — stop and get it assessed.','In taper weeks do 2 sets of each exercise rather than 3.'],
+ mob:['dyn','erg']},
+'water-ut1':{title:'Rate and rhythm outing',cat:'Water · UT1',type:'water',mode:'water',mins:85,ergM:0,alt:'ut1-4x12',
+ dur:'≈75′ on the water (≈85′ including land warm-up)',
+ obj:'Moderate aerobic work on the water: slightly higher rate and pressure to link erg fitness to boat speed, with technical drills between pieces. A step up from steady, well short of threshold.',
+ tg:[['Stroke rate','20–22 spm in pieces'],['Effort','RPE 5–6'],['Heart rate','{hUT1}'],['Pace','By feel — crisp, not hard']],
+ wu:['Dynamic warm-up on land (8′)','15′ technical build: arms only, arms and body, half slide, full slide; 2 × 10 strokes square blades'],
+ main:[['Piece 1 — 12′ at r20','UT1 pressure. Blade fully covered before you apply pressure.'],['4′ drills','5 × 10 strokes pause at hands-away; easy paddle between','r'],['Piece 2 — 12′ at r22','Same feel at higher rate: quick hands, unhurried slide.'],['4′ drills','5 × 10 strokes feet-out rowing (or legs-only if feet-out not possible)','r'],['Piece 3 — 12′ at r22','Hold rhythm and run; last 2′ build pressure slightly.']],
+ rest:'4′ of drills and light paddling between pieces.',
+ cd:['10′ easy paddle at r18','Post-erg stretching'],
+ notes:['In a coached crew outing, follow the coach but keep the overall effort at UT1 — this is not a hard day.','If conditions are rough, prioritise steady rowing over drills.'],
+ mob:['dyn','erg']},
+'ut1-4x12':{title:'UT1 intervals 4 × 12′',cat:'UT1 · Aerobic',type:'steady',mode:'erg',mins:70,ergM:15500,
+ dur:'4 × 12′ + warm-up and cool-down (≈70′)',
+ obj:'Erg replacement for the rate and rhythm outing. Moderate aerobic work at UT1, slightly above steady state.',
+ tg:[['Pace','{UT1}'],['Stroke rate','20, 20, 22, 22'],['Effort','RPE 5–6'],['Heart rate','{hUT1}']],
+ wu:['Dynamic warm-up (8′)','8′ easy at r18, 2 × 20 strokes at r22'],
+ main:[['12′ at r20','{UT1}, slow end.'],['2′ easy','','r'],['12′ at r20','{UT1}.'],['2′ easy','','r'],['12′ at r22','{UT1}, quicker end.'],['2′ easy','','r'],['12′ at r22','{UT1}. Even across all four.']],
+ rest:'2′ easy paddle between pieces.',
+ cd:['6′ easy','Post-erg stretching'],
+ notes:['Controlled — you should finish feeling you could do a fifth piece.'],
+ mob:['dyn','erg']},
+'at-4x8':{title:'Threshold introduction 4 × 8′',cat:'AT · Threshold',type:'hard',mode:'erg',mins:68,ergM:14500,thr:1,
+ dur:'32′ at threshold + warm-up, rests and cool-down (≈68′)',
+ obj:'First threshold session of the block. Raises the pace you can sustain before fatigue accumulates rapidly — the biggest single determinant of 5k performance.',
+ tg:[['Pace','{AT}'],['Stroke rate','24 (±1)'],['Effort','RPE 7 — comfortably hard; you could hold it about 40′ continuously'],['Heart rate','{hAT}']],
+ wu:['Dynamic warm-up (8′)','10′ UT2 at r18–20','3 × (30 s at r24 at threshold pace / 30 s easy)','2′ easy'],
+ main:[['Rep 1 — 8′ at r24','{AT}. Start at the slower end.'],['2′ easy paddle at r16–18','','r'],['Rep 2 — 8′ at r24','{AT}. Settle the rhythm.'],['2′ easy paddle','','r'],['Rep 3 — 8′ at r24','{AT}. Hold.'],['2′ easy paddle','','r'],['Rep 4 — 8′ at r24','Same pace or 1 s quicker. Finish knowing you could do a fifth.']],
+ rest:'2′ very light paddling between reps (r16–18).',
+ cd:['8–10′ easy at UT2 or slower','Post-erg stretching'],
+ notes:['The skill is consistency: all four reps within 1–2 s/500 m of each other.','If rep 4 is more than 2 s slower than rep 1, the target was too fast — start slower next time.','Breathing should be deep and rhythmic. Gasping means you are above threshold.'],
+ mob:['dyn','erg']},
+'k5-750':{title:'5k pace introduction 6 × 750 m',cat:'5k-specific · Race pace',type:'hard',mode:'erg',mins:62,ergM:11500,k5:1,atPace:4500,
+ dur:'4,500 m at 5k pace + warm-up, rests and cool-down (≈62′)',
+ obj:'First exposure to target 5k pace in short reps. Rehearses the rhythm and pressure of a 5k while each rep is short enough to hold good form.',
+ tg:[['Pace','{K5}'],['Stroke rate','26–28'],['Effort','RPE 8 — hard but controlled; able to do one more rep'],['Heart rate','Rising towards {hK5} by the final reps']],
+ wu:['Dynamic warm-up (8′)','10′ UT2 at r20','Build: 20 strokes each at r24, r26, r28, increasing pressure, 1′ easy after each','3′ easy'],
+ main:[['6 × 750 m at r26–28','{K5}. Reps 1–2 at the slow end; reps 3–6 on target. Every rep within 1 s/500 m.'],['2′30 rest between reps','Light paddle for 1′30, then stop and prepare.','r']],
+ rest:'2′30 between reps.',
+ cd:['10′ easy','Post-erg stretching'],
+ notes:['You travel tomorrow: this is the last erg until 29 December. Make it a quality session, not a heroic one.','Hold drive length as the rate rises — the stroke should not shorten.','If you cannot hold target on rep 5, stop after 5 reps.'],
+ mob:['dyn','erg']},
+'travel':{title:'Travel day — active recovery',cat:'Recovery · Mobility',type:'recovery',mode:'none',mins:30,ergM:0,
+ dur:'12–15′ mobility + optional 20–30′ walk',
+ obj:'Absorb the last two hard sessions before the lighter Christmas week and counter the stiffness of travelling.',
+ tg:[['Effort','RPE 1–2'],['Training','None required beyond this']],
+ wu:[],
+ main:[['Recovery and mobility routine','12–15′ — full routine below.'],['Optional 20–30′ brisk walk','Ideally after the journey, to loosen hips and back.']],
+ rest:'—',cd:[],
+ notes:['Hydrate well while travelling. Long periods sitting tighten the hip flexors; the couch stretch in the routine targets exactly that.'],
+ mob:['rec']},
+'circA':{title:'Bodyweight circuit A — legs and push',cat:'Conditioning · Strength endurance',type:'gym',mode:'gym',mins:35,ergM:0,
+ dur:'3 rounds (≈35′ including warm-up)',
+ obj:'Maintain strength and trunk stability with no equipment while away from the gym.',
+ tg:[['Effort','RPE 6–7'],['Tempo','3 s lowering on every rep'],['Equipment','None — a loaded backpack adds resistance']],
+ wu:['Dynamic warm-up (8′)'],
+ ex:[['Split squat','12 each leg','—','3 s down, 1 s pause, drive up.'],['Single-leg glute bridge','12 each leg','—','Hips level; squeeze at top.'],['Push-ups','12–15','—','Body straight; chest to fist height.'],['Prone Y-T-W raises','8 of each','—','Lying face down, thumbs up; squeeze shoulder blades.'],['Side plank','30 s each side','—','Straight line head to heel.'],['Reverse lunge to knee drive','10 each leg','—','Controlled; tall at the top.'],['Dead bug','10 each side','—','Lower back stays down.']],
+ rest:'Move straight between exercises; 90 s between rounds.',
+ cd:['Recovery and mobility routine (shortened: pick 5 exercises)'],
+ notes:['If a gym is available, swap for Strength C (upper body and trunk). Avoid heavy leg work in a week with more running.'],
+ mob:['dyn','rec']},
+'circB':{title:'Bodyweight circuit B — posterior chain and trunk',cat:'Conditioning · Strength endurance',type:'gym',mode:'gym',mins:35,ergM:0,
+ dur:'3 rounds (≈35′ including warm-up)',
+ obj:'Keep the hamstrings, glutes and trunk strong during the erg-free week, with low cardiovascular load.',
+ tg:[['Effort','RPE 6'],['Tempo','Controlled'],['Equipment','None — sofa or bed for support']],
+ wu:['Dynamic warm-up (8′)'],
+ ex:[['Single-leg RDL (backpack optional)','10 each leg','—','Square hips, long spine.'],['Hip thrust, shoulders on sofa','15','—','2 s squeeze at top.'],['Nordic curl (feet hooked under sofa) or hamstring walk-outs','4–5 / 8','—','Lower slowly; catch with hands.'],['Pike push-ups','8–10','—','Hips high; head between hands.'],['Superman hold','3 × 20 s','—','Lift arms and legs; neck long.'],['Copenhagen plank (short lever)','15–20 s each side','—','Knee on sofa edge.'],['Plank shoulder taps','20','—','Hips still.']],
+ rest:'Move straight between exercises; 90 s between rounds.',
+ cd:['Followed by the recovery routine below'],
+ notes:['Boxing Day: low-key session. Keep it relaxed and well controlled.'],
+ mob:['dyn']},
+'mob':{title:'Recovery and mobility routine',cat:'Recovery · Mobility',type:'recovery',mode:'none',mins:15,ergM:0,
+ dur:'12–15′',obj:'Restore range of motion and support recovery during the reduced-load week.',
+ tg:[['Effort','RPE 1–2']],wu:[],main:[['Full routine','Follow the exercises below in order.']],rest:'—',cd:[],notes:['Do this in the evening if possible.'],mob:['rec']},
+'run-long':{title:'Aerobic run with strides',cat:'Running · Aerobic',type:'run',mode:'run',mins:63,ergM:0,
+ dur:'45′ easy + strides + warm-up and stretch (≈63′)',
+ obj:'Replaces Thursday’s water session while away. The longest continuous aerobic effort of the week; strides keep leg speed and coordination without fatigue.',
+ tg:[['Effort','RPE 3–4 for the run; strides about 85%'],['Heart rate','{hUT2}'],['Pace','Conversational']],
+ wu:['5′ brisk walk','Dynamic warm-up (8′)'],
+ main:[['45′ easy run','Conversational. Relaxed shoulders, light quick steps.'],['6 × 20 s strides','Smooth acceleration to about 85% effort, tall posture, quick feet.'],['60–90 s walk or jog back after each stride','','r']],
+ rest:'60–90 s walk/jog between strides.',
+ cd:['5′ walk','Post-run stretching'],
+ notes:['Christmas Eve — get it done early so it does not collide with plans.','Strides are not sprints: relaxed, fast, then gradually decelerate.'],
+ mob:['dyn','run']},
+'run-hills':{title:'Hill reps 8 × 60–75 s',cat:'Running · Aerobic power',type:'hard',mode:'run',mins:55,ergM:0,
+ dur:'≈55′ including warm-up and cool-down',
+ obj:'Replaces Sunday’s water session while away. Keeps a high-intensity aerobic stimulus in the erg-free week; uphill running gives a high cardiovascular load with less impact than fast flat running.',
+ tg:[['Reps','RPE 8 — strong and rhythmic, not a sprint'],['Recovery','RPE 2'],['Heart rate','Rising to {hK5} on later reps']],
+ wu:['10′ easy jog','Dynamic warm-up (8′)','3 × 15 s strides'],
+ main:[['8 × 60–75 s uphill','Moderate gradient (4–8%). Strong arm drive, stay tall, steady cadence. Mark the turnaround: same distance every rep.'],['Walk or jog back down (about 2′)','Fully easy. Start the next rep when breathing settles.','r']],
+ rest:'Walk/jog back down, about 2′.',
+ cd:['10′ easy jog','Post-run stretching'],
+ notes:['No hill? 8 × 2′ at RPE 8 on the flat, with 90 s jog recovery.','Stop at 6 reps if calves or Achilles tighten.'],
+ mob:['dyn','run']},
+'at-3x12':{title:'Threshold 3 × 12′',cat:'AT · Threshold',type:'hard',mode:'erg',mins:72,ergM:15500,thr:1,
+ dur:'36′ at threshold + warm-up, rests and cool-down (≈72′)',
+ obj:'Progresses threshold time from 32′ (19 December) to 36′ in longer reps — builds the ability to hold a strong pace through the middle 2–3 km of a 5k.',
+ tg:[['Pace','{AT}'],['Stroke rate','24; 26 allowed in the last 4′ of rep 3'],['Effort','RPE 7'],['Heart rate','{hAT}']],
+ wu:['Dynamic warm-up (8′)','10′ UT2 at r18–20','3 × (30 s at r24 threshold pace / 30 s easy)','2′ easy'],
+ main:[['Rep 1 — 12′ at r24','{AT}, slower end.'],['3′ easy paddle','','r'],['Rep 2 — 12′ at r24','{AT}. Same split as rep 1.'],['3′ easy paddle','','r'],['Rep 3 — 12′ at r24 → 26','Hold pace for 8′, then lift to r26 for the final 4′ and take 1–2 s/500 m off.']],
+ rest:'3′ easy paddle between reps.',
+ cd:['10′ easy','Post-erg stretching'],
+ notes:['If yesterday’s return steady state felt sluggish, do 3 × 10′ instead.','Compare against 19 December: a similar split held for longer is real progress.'],
+ mob:['dyn','erg']},
+'k5-1000':{title:'5k pace 5 × 1,000 m',cat:'5k-specific · Race pace',type:'hard',mode:'erg',mins:65,ergM:12500,k5:1,atPace:5000,
+ dur:'5,000 m at 5k pace + warm-up, rests and cool-down (≈65′)',
+ obj:'Progresses from 4,500 m in 750 m reps to the full 5,000 m at target pace in 1,000 m reps. Builds the specific endurance to hold race pace for longer stretches.',
+ tg:[['Pace','{K5}'],['Stroke rate','26–28'],['Effort','RPE 8'],['Heart rate','{hK5} on later reps']],
+ wu:['Dynamic warm-up (8′)','10′ UT2 at r20','Build: 20 strokes each at r24, r26, r28, 1′ easy after each','3′ easy'],
+ main:[['5 × 1,000 m at r26–28','{K5}. Reps 1–2 at the slower end, 3–5 on target.'],['2′30 rest between reps','Paddle 1′30, then stop and reset.','r']],
+ rest:'2′30 between reps.',
+ cd:['10′ easy','Post-erg stretching'],
+ notes:['If rep 5 feels strong, go 1–2 s under target — the first sign your target is conservative.','Count strokes in sets of 10 to stay locked on rhythm in the middle 500 m.'],
+ mob:['dyn','erg']},
+'ut2-75':{title:'Long steady state 75′',cat:'UT2 · Long aerobic',type:'steady',mode:'erg',mins:90,ergM:20000,
+ dur:'75′ continuous + warm-up and cool-down (≈90′)',
+ obj:'The longest single erg piece of the block. Extends the aerobic base after the Christmas disruption, ahead of the final 5k-specific sessions.',
+ tg:[['Pace','{UT2}'],['Stroke rate','18 and 20, alternating every 15′'],['Effort','RPE 3–4'],['Heart rate','{hUT2}']],
+ wu:['Dynamic warm-up (8′)','8′ easy at r18'],
+ main:[['75′ continuous','Rate pattern 18 → 20 → 18 → 20 → 18, changing every 15′. {UT2}; at r20 expect 1–2 s/500 m quicker at the same pressure.']],
+ rest:'None — continuous.',
+ cd:['5′ very easy','Post-erg stretching'],
+ notes:['Tomorrow is the biggest 5k-pace session of the block. Keep this genuinely UT2 — heart rate in range, not drifting up.','75′ is long enough that a carbohydrate drink helps.'],
+ mob:['dyn','erg']},
+'k5-2000':{title:'5k pace 3 × 2,000 m',cat:'5k-specific · Race pace',type:'hard',mode:'erg',mins:70,ergM:12500,k5:1,atPace:6000,
+ dur:'6,000 m at 5k pace + warm-up, rests and cool-down (≈70′)',
+ obj:'The key session of the block: 6,000 m at target pace in long reps, closest to the demands of the race. Builds confidence in the pace you will hold on Saturday.',
+ tg:[['Pace','{K5}, slower end on rep 1'],['Stroke rate','26–28'],['Effort','RPE 8–9 on rep 3'],['Heart rate','{hK5}']],
+ wu:['Dynamic warm-up (8′)','10′ UT2 at r20','Build: 20 strokes each at r24, r26, r28, 1′ easy after each','1′ at target pace, then 3′ easy'],
+ main:[['Rep 1 — 2,000 m at r26','{K5}, slower end. Settle early.'],['4′ rest','Paddle 2′, stop 2′.','r'],['Rep 2 — 2,000 m at r26–28','{K5}. Hold the split through the third 500 m.'],['4′ rest','','r'],['Rep 3 — 2,000 m at r26–28','{K5}. Last 500 m may go 1–2 s quicker.']],
+ rest:'4′ between reps.',
+ cd:['10–12′ easy','Post-erg stretching'],
+ notes:['If you hold target on all three reps, aim for the quicker end of the 5k range in Saturday’s test. If rep 3 fades by more than 2 s, use the slower end.','Tomorrow is a complete rest day — eat and sleep well.'],
+ mob:['dyn','erg']},
+'water-pace':{title:'Steady outing with 5k-rhythm bursts',cat:'Water · UT2 + rate work',type:'water',mode:'water',mins:85,ergM:0,alt:'alt-pace',
+ dur:'≈75′ on the water (≈85′ including land warm-up)',
+ obj:'Aerobic volume plus short spells at race rhythm: rehearse the 5k rate on the water while keeping the legs fresh for Saturday’s test.',
+ tg:[['Stroke rate','18–20; bursts at 26–28'],['Effort','RPE 3–4; bursts RPE 7–8 (crisp, not maximal)'],['Heart rate','{hUT2} outside the bursts']],
+ wu:['Dynamic warm-up on land (8′)','10′ technical build, arms only to full slide'],
+ main:[['30′ steady at r18–20','UT2. Length and run.'],['6 × 1′ at r26–28','Crisp race rhythm, RPE 7–8. Hold length as the rate rises.'],['2′ easy after each burst','','r'],['15′ steady at r18','UT2.']],
+ rest:'2′ easy between bursts.',
+ cd:['5′ easy paddle','Post-erg stretching'],
+ notes:['Taper week: resist turning the bursts into a hard session.'],
+ mob:['dyn','erg']},
+'alt-pace':{title:'Steady state with 5k-pace bursts',cat:'UT2 + rate work',type:'steady',mode:'erg',mins:62,ergM:13000,
+ dur:'≈62′',obj:'Erg replacement for the water session: aerobic volume with short bursts at 5k pace.',
+ tg:[['Pace','{UT2}; bursts {K5}'],['Stroke rate','18–20; bursts 26–28'],['Effort','RPE 3–4; bursts RPE 7–8']],
+ wu:['Dynamic warm-up (8′)','8′ easy at r18'],
+ main:[['20′ at r18–20','{UT2}.'],['6 × 1′ at r26–28','{K5}.'],['2′ easy after each','','r'],['12′ at r18','{UT2}.']],
+ rest:'2′ easy between bursts.',cd:['5′ easy','Post-erg stretching'],notes:['Crisp, not hard.'],mob:['dyn','erg']},
+'primer':{title:'Pre-test primer',cat:'UT2 · Activation',type:'steady',mode:'erg',mins:45,ergM:8500,
+ dur:'≈45′ including warm-up',
+ obj:'Keep the legs moving and remind the body of race pace without creating fatigue before tomorrow’s 5k test.',
+ tg:[['Pace','{UT2}; bursts {K5}'],['Stroke rate','18–20; bursts 26–28'],['Effort','RPE 3; bursts RPE 7']],
+ wu:['Dynamic warm-up (8′)','5′ easy'],
+ main:[['20′ at r18–20','{UT2}.'],['3 × 45 s at r26–28','{K5} — feel the rhythm you will hold tomorrow.'],['1′45 easy after each','','r'],['5′ easy','']],
+ rest:'1′45 easy between bursts.',cd:['5′ very easy','Post-erg stretching'],
+ notes:['Prepare for tomorrow: normal carbohydrate-rich meals, 8+ hours sleep, set the erg up with your usual drag factor.','Write your pacing plan down tonight: target split for each 1,000 m.'],
+ mob:['dyn','erg']},
+'test5k':{title:'5,000 m time trial',cat:'5k-specific · Test',type:'hard',mode:'erg',mins:60,ergM:10500,k5:1,test:1,atPace:5000,
+ dur:'5,000 m + 30′ warm-up and cool-down (≈60′)',
+ obj:'Measure the outcome of the block and set the reference paces for your next training phase.',
+ tg:[['Target','Start at the slower end of {K5}'],['Stroke rate','Settle 26–30; open up in the final 500 m'],['Effort','Maximal by the finish'],['Monitor','Single distance 5,000 m; same drag factor as all block']],
+ wu:['Dynamic warm-up (8′)','12′ UT2 at r20','Build: 20 strokes each at r24, r28, r32, 1′ easy after each','2 × 30 s at target pace r28, 1′ easy between','3–5′ easy, then 2′ rest'],
+ main:[['0–500 m','Controlled start: 10–15 strokes slightly higher rate, then settle to target. Never more than 2 s under target split.'],['500–2,500 m','Hold target. Settle the rhythm at r26–28. Count strokes in tens to stay focused.'],['2,500–4,000 m','The hardest part. Hold the split, not the rate — if needed, add 1–2 strokes per minute rather than pulling harder.'],['4,000–5,000 m','Build each 250 m. Final 500 m: open the rate to 30+ and empty the tank.']],
+ rest:'None — continuous.',
+ cd:['10–15′ very easy','Post-erg stretching'],
+ notes:['Enter your time on the Zones page — it becomes your benchmark for the next block.','Rowing guidance commonly places steady-state work around 15–20 s/500 m slower than 5k pace: use that, checked against heart rate, to reset your steady reference.'],
+ mob:['dyn','erg']},
+'water-rec':{title:'Recovery paddle and technical review',cat:'Water · Recovery',type:'water',mode:'water',mins:70,ergM:0,alt:'alt-rec',
+ dur:'≈60′ on the water',
+ obj:'Flush out yesterday’s test with very light rowing, and close the block with unhurried technical work.',
+ tg:[['Stroke rate','18'],['Effort','RPE 2–3'],['Heart rate','Below {hUT2}']],
+ wu:['Dynamic warm-up on land (8′)','10′ easy build'],
+ main:[['40′ continuous light rowing at r18','Light pressure. Choose one technical focus — for example, quiet hands and level boat.'],['10′ selected drills','Square-blade rowing or pause drills, at very light pressure.']],
+ rest:'As needed.',cd:['Recovery and mobility routine at home'],
+ notes:['Afterwards: review the block — what moved, what felt hard — and use the 5k result to set the next block’s reference.'],
+ mob:['dyn','rec']},
+'alt-rec':{title:'Recovery row 40′',cat:'Recovery · Light aerobic',type:'recovery',mode:'erg',mins:55,ergM:8500,
+ dur:'40′ + mobility (≈55′)',obj:'Erg replacement for the recovery paddle: light flushing work after the test.',
+ tg:[['Pace','{P:+6:+12}'],['Stroke rate','18'],['Effort','RPE 2']],
+ wu:['5′ very easy'],main:[['40′ at r18','{P:+6:+12}. Genuinely easy.']],rest:'None.',
+ cd:['Recovery and mobility routine'],notes:['If anything aches from the test, cut to 25′.'],mob:['rec']}
+};
+/* days: date, location, load, sessions, note */
+const D=[
+['2026-12-12','home','mod',['ut2-60','gymA'],'Opening day. Row first, then lift (at least 3 hours apart if possible). Tomorrow’s water session is steady, so the leg work today does not compromise anything important.'],
+['2026-12-13','home','low',['water-long'],'First water session: a long, controlled outing.'],
+['2026-12-14','home','low',['ut2-broken'],'Low-intensity volume ahead of tomorrow’s benchmark.'],
+['2026-12-15','home','hard',['bench'],'Key session: the benchmark that calibrates your threshold and 5k targets. Enter the result on the Zones page afterwards.'],
+['2026-12-16','home','mod',['run-easy','gymB'],'Run in the morning, lift later. Running here keeps aerobic work going while the rowing muscles recover from the benchmark.'],
+['2026-12-17','home','mod',['water-ut1'],'Moderate water session. No gym today — the legs are fresh for Saturday’s threshold after tomorrow’s rest.'],
+['2026-12-18','home','rest',[],'Complete rest — placed after six training days and before Saturday’s threshold. Optional: 10′ of gentle mobility. Nothing more.'],
+['2026-12-19','home','hard',['at-4x8'],'Key session: first threshold work of the block.'],
+['2026-12-20','home','mod',['water-long','gymC'],'Long steady outing, then upper-body and trunk strength only — tomorrow is a 5k-pace session, so no heavy legs.'],
+['2026-12-21','home','hard',['k5-750'],'Key session: first 5k-pace work. Last erg session before travelling.'],
+['2026-12-22','away','rec',['travel'],'Away from home until 28 December. No ergometer access — no erg sessions this week.'],
+['2026-12-23','away','low',['run-easy','circA'],'Easy run and a bodyweight circuit.'],
+['2026-12-24','away','low',['run-long'],'Thursday water session not possible while away: replaced with an aerobic run.'],
+['2026-12-25','away','rest',[],'Christmas Day — complete rest. No training whatsoever.'],
+['2026-12-26','away','low',['circB','mob'],'Low-key conditioning and mobility. No running today, to spread out the impact load of the week.'],
+['2026-12-27','away','hard',['run-hills'],'Sunday water session not possible while away: replaced with hill reps to keep a high-intensity stimulus.'],
+['2026-12-28','away','low',['run-easy','circA'],'Last day away. Easy run and circuit.'],
+['2026-12-29','home','mod',['ut2-2x30','gymC'],'First erg after seven days: hold the slower end of UT2. Strength C (upper body) avoids heavy legs before tomorrow’s threshold. Start loads at about 85% of pre-Christmas.'],
+['2026-12-30','home','hard',['at-3x12'],'Key session: threshold progression.'],
+['2026-12-31','home','mod',['water-ut1','gymA'],'Water session, then the heavy leg session — placed here because tomorrow is a complete rest day, giving two clear days before Saturday’s 5k-pace work.'],
+['2027-01-01','home','rest',[],'New Year’s Day — complete rest. No training whatsoever.'],
+['2027-01-02','home','hard',['k5-1000'],'Key session: the full 5,000 m at target pace.'],
+['2027-01-03','home','mod',['water-long','gymB'],'Long steady outing, then posterior-chain strength. Keep deadlifts at RPE 7 — the key 3 × 2,000 m is on Tuesday.'],
+['2027-01-04','home','low',['ut2-75'],'Longest steady piece of the block. No gym today.'],
+['2027-01-05','home','hard',['k5-2000'],'Key session: 6,000 m at 5k pace — the biggest specific session.'],
+['2027-01-06','home','rest',[],'Complete rest between the 3 × 2,000 m and Saturday’s test. Optional: 10′ of gentle mobility.'],
+['2027-01-07','home','mod',['water-pace','gymC'],'Test week: water session with short rhythm bursts. Strength C at 2 sets per exercise (taper).'],
+['2027-01-08','home','low',['primer'],'Short primer the day before the test.'],
+['2027-01-09','home','hard',['test5k'],'Key session: the 5,000 m time trial.'],
+['2027-01-10','home','rec',['water-rec'],'Final day: recovery paddle and review of the block.']
+];
+const R={
+dyn:{t:'Pre-training dynamic warm-up',w:'Before every erg, water, gym and running session',m:'8–10′',grp:'Before training',x:[
+['Leg swings — front to back','10 each leg','Hold a wall and swing one leg forward and back in a relaxed arc, gradually increasing range. Keep the pelvis level.','Hip flexion and extension for full compression at the catch.'],
+['Leg swings — across the body','10 each leg','Face the wall and swing the leg across the body and out to the side.','Hip adductor and abductor mobility.'],
+['World’s greatest stretch','4 each side','From a long lunge, place the same-side hand inside the front foot, rotate the other arm to the ceiling, then shift back to straighten the front leg.','Hip flexors, hamstrings and thoracic rotation in one movement.'],
+['Inchworm walk-out','6 reps','Fold forward, walk the hands out to a plank, then walk the feet towards the hands with legs as straight as is comfortable.','Hamstring activation and length; switches on the trunk.'],
+['Single-leg RDL reach','8 each leg','Balance on one leg and hinge forward, reaching towards the floor as the back leg extends. Return under control.','Hamstring and glute activation; rehearses the hip hinge.'],
+['Glute bridge with 2 s hold','12 reps','Lie on your back, knees bent; drive through the heels to lift the hips until the body is straight, squeeze 2 s.','Glute activation so the hips, not the lower back, drive the stroke.'],
+['Lateral band walk (or side-lying clam)','10 steps each way','Mini-band above the knees, quarter squat, step sideways keeping tension. No band: 15 clams each side.','Glute medius activation for knee and pelvis stability.'],
+['Quadruped thoracic rotation','8 each side','On hands and knees, one hand behind the head: rotate the elbow down towards the opposite wrist, then up to the ceiling.','Thoracic mobility to sit tall at the catch without rounding the lower back.'],
+['Band pull-aparts','15 reps','Arms straight at shoulder height; pull the band apart, squeezing the shoulder blades, and return slowly.','Upper-back and rear-shoulder activation for the finish.'],
+['Scapular push-ups or wall slides','10 reps','In a plank with straight arms, let the shoulder blades pinch together then push them apart. Or slide the forearms up a wall.','Shoulder-blade control; protects shoulders and ribs under load.']]},
+erg:{t:'Post-erg stretching',w:'After erg, water and gym sessions',m:'8–10′',grp:'After erg, water & gym',x:[
+['Supine hamstring stretch with strap','45 s each leg','Lie on your back with a towel round one foot; raise the straight leg until you feel a stretch, keeping the other leg flat.','Restores hamstring length after repeated compression.'],
+['Half-kneeling hip flexor stretch','45 s each side','Kneel on one knee, tuck the pelvis by squeezing the back-leg glute, shift gently forward. Reach the same-side arm up for more.','Opens hip flexors shortened by thousands of strokes.'],
+['Figure-4 glute stretch','45 s each side','On your back, cross one ankle over the opposite knee and pull that thigh towards your chest.','Glute and piriformis release.'],
+['Child’s pose with side reach','30 s centre + 30 s each side','Kneel, sit back on the heels and walk the hands forward; then walk both hands to one side.','Lengthens lats and lower back; decompresses the spine.'],
+['Knees to chest, then supine twist','30 s + 30 s each side','Hug both knees in; then drop both knees to one side with shoulders flat.','Lower-back relief and gentle rotation.'],
+['Doorframe lat stretch','30 s each side','Hold a doorframe at head height and sit the hips back and away so the side of the torso lengthens.','Lats work hard in the drive; keeps the finish and overhead positions comfortable.'],
+['Thread the needle','30 s each side','On hands and knees, slide one arm under the body palm-up, lowering that shoulder to the floor.','Upper-back and rear-shoulder release.']]},
+run:{t:'Post-run stretching',w:'After every run',m:'8′',grp:'After running',x:[
+['Wall calf stretch — straight knee','40 s each leg','Hands on a wall, back leg straight with the heel down; lean in.','Gastrocnemius, the calf muscle most loaded by running.'],
+['Wall calf stretch — bent knee','40 s each leg','As above with the back knee bent, heel still down.','Soleus and Achilles, common sites of running niggles.'],
+['Standing quad stretch','40 s each leg','Hold the ankle behind you, knees together, pelvis tucked.','Quadriceps after impact loading.'],
+['Standing hamstring stretch, heel on step','40 s each leg','Heel on a low step, leg straight; hinge from the hips with a flat back.','Hamstrings after running.'],
+['Half-kneeling hip flexor stretch','40 s each side','Kneel on one knee, squeeze the back glute, shift forward.','Hip flexors work hard to lift the knee when running.'],
+['Figure-4 or pigeon glute stretch','45 s each side','Lying figure-4, or pigeon on the floor with the front shin angled across.','Glutes and deep hip rotators.']]},
+rec:{t:'Recovery and mobility routine',w:'Recovery days, travel and evenings',m:'12–15′',grp:'Recovery days',x:[
+['Diaphragmatic breathing','2′','On your back, knees bent, hand on belly: breathe in through the nose for 4 s, out for 6 s.','Shifts the nervous system towards recovery.'],
+['Cat–cow','10 slow reps','On hands and knees, round the spine up, then let it sink and lift the chest, moving one segment at a time.','Segmental spine mobility.'],
+['90/90 hip switches','8 each side','Sit with both knees bent at 90°, one in front and one to the side; rotate both knees to the other side without using hands if possible.','Hip internal and external rotation.'],
+['Pigeon stretch','60 s each side','Front shin angled across the body, back leg long; fold forward over the front leg.','Deep glute and hip rotator release.'],
+['Couch stretch','60 s each side','Back knee against a wall or sofa with the shin vertical, front foot forward; squeeze the glute and lift the chest.','Deep hip flexor and quad length — ideal after travel and long sitting.'],
+['Side-lying open book','8 each side','Lie on one side with knees bent; open the top arm across to the other side, following it with your eyes.','Thoracic rotation.'],
+['Deep squat hold','2 × 30 s','Heels down, elbows pushing knees out; hold a support if needed.','Ankle, hip and knee range for full compression.'],
+['Supine hamstring with strap','45 s each leg','As in the post-erg routine.','Hamstring length.'],
+['Slow dead bug','8 each side','Exhale fully as you extend the opposite arm and leg; lower back stays on the floor.','Trunk control while relaxed.'],
+['Child’s pose','60 s','Sit back on the heels, arms forward, breathe slowly into the back.','Final down-regulation; lower back and lats.']]}
+};
+/* ================= STATE ================= */
+const KEY='winter-row-plan-v1';
+let st={done:{},log:{},set:{ref:'2:08',hr:'',bench:'',test:''}};
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){st={...st,...j,set:{...st.set,...(j.set||{})}}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const ky=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fd=(s,o)=>pd(s).toLocaleDateString('en-GB',o||{weekday:'short',day:'numeric',month:'short'});
+const today=()=>window.__today||ky(new Date());
+const dayIdx=s=>Math.round((pd(s)-pd(START))/864e5);
+const tIdx=()=>dayIdx(today());
+const weekOf=i=>WEEKS.find(w=>i>=w.from&&i<=w.to)||(i<0?WEEKS[0]:WEEKS[3]);
+const dayType=d=>{if(!d[3].length)return 'rest';const t=d[3].map(x=>S[x].type);for(const p of ['hard','water','steady','run','gym','recovery'])if(t.includes(p))return p};
+const hid=s=>'day-'+s.replace(/-/g,'');
+const sec=t=>{if(!t)return null;const m=String(t).trim().match(/^(\d+):(\d{1,2}(?:\.\d+)?)$/);return m?+m[1]*60+ +m[2]:null};
+const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const slotDone=(d,sid)=>{const a=S[sid].alt;return st.done[d+'|'+sid]?sid:(a&&st.done[d+'|'+a]?a:null)};
+/* zones */
+function Z(){const r=sec(st.set.ref)||128;const bm=+st.set.bench;const B=bm>3000&&bm<12000?900000/bm:null;
+ return {r,B,UT2:[r,r+4],UT1:[r-6,r-3],AT:B?[B-2,B]:[r-11,r-8],K5:B?[B-6,B-4]:[r-16,r-13],prov:!B}}
+const rng=(a,b)=>`${mmss(Math.min(a,b))}–${mmss(Math.max(a,b))}`;
+const HRP={UT2:[65,75],UT1:[75,80],AT:[80,87],K5:[87,95]};
+function tok(t){const z=Z(),hr=+st.set.hr;return esc(t)
+ .replace(/\{P:([+-]\d+):([+-]\d+)\}/g,(_,a,b)=>`<span class="pace">${rng(z.r+ +a,z.r+ +b)}/500 m</span>`)
+ .replace(/\{(UT2|UT1|AT|K5)\}/g,(_,k)=>`<span class="pace">${rng(...z[k])}/500 m${(k=='AT'||k=='K5')&&z.prov?' <small>(provisional — set by benchmark)</small>':''}</span>`)
+ .replace(/\{h(UT2|UT1|AT|K5)\}/g,(_,k)=>{const[a,b]=HRP[k];return hr>120?`${Math.round(hr*a/100)}–${Math.round(hr*b/100)} bpm`:`${a}–${b}% of max HR`})}
+/* stats */
+function slots(){const o=[];D.forEach((d,i)=>d[3].forEach(sid=>o.push({d:d[0],i,sid,s:S[sid]})));return o}
+function stats(fromI=0,toI=29){let p=0,c=0,pm=0,cm=0,pe=0,ce=0,rk=0,gym=0,k5=0,thr=0,wat=0;
+ for(const x of slots()){if(x.i<fromI||x.i>toI)continue;p++;pm+=x.s.mins;pe+=x.s.ergM;
+  const dn=slotDone(x.d,x.sid);if(!dn)continue;c++;const s=S[dn],lg=st.log[x.d+'|'+dn]||{};
+  cm+=+lg.mins||s.mins;
+  if(s.mode=='erg')ce+=+lg.dist||s.ergM;
+  if(s.mode=='run')rk+=+lg.dist||0;
+  if(s.mode=='gym')gym++;if(s.k5)k5++;if(s.thr)thr++;if(s.mode=='water')wat++}
+ return {p,c,pm,cm,pe,ce,rk,gym,k5,thr,wat}}
+const km=m=>(m/1000).toFixed(1).replace(/\.0$/,'');
+const hrs=m=>`${Math.floor(m/60)}h ${String(Math.round(m%60)).padStart(2,'0')}m`;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',1800)};
+/* ================= VIEWS ================= */
+function strip(){const ti=tIdx();return `<div class="strip" aria-label="Block overview, one bar per day">${D.map((d,i)=>{const t=dayType(d),dn=d[3].length&&d[3].every(s=>slotDone(d[0],s));
+ return `<a href="#${hid(d[0])}" class="t-${t} ${i<ti?'past':''} ${dn?'dn':''} ${i==ti?'today':''}" title="${fd(d[0])}: ${TYPES[t]}" aria-label="${fd(d[0])}: ${TYPES[t]}"></a>`}).join('')}</div>
+ <div class="stripax"><span>Sat 12 Dec</span><span>25 Dec</span><span>1 Jan</span><span>Sun 10 Jan</span></div>
+ <div class="weeks">${WEEKS.map(w=>`<div><b>Week ${w.n}</b>${w.name}</div>`).join('')}</div>`}
+const legend=()=>`<div class="legend">${Object.entries(TYPES).map(([k,v])=>`<span class="chip t-${k}">${v}</span>`).join('')}</div>`;
+function sessRow(d,sid,link=true){const s=S[sid],dn=slotDone(d,sid);return `<div class="srow t-${s.type}"><span class="sw"></span><div>
+ <h4>${link?`<a href="#${hid(d)}">${esc(s.title)}</a>`:esc(s.title)}</h4><p>${esc(s.cat)} · ${esc(s.dur)}</p></div>
+ <button class="tick ${dn?'on':''}" data-k="${d}|${dn||sid}" aria-pressed="${!!dn}" aria-label="Mark ${esc(s.title)} complete">${dn?'✓':''}</button></div>`}
+function dashboard(){const ti=tIdx(),z=Z();const before=ti<0,after=ti>29;
+ const cur=before?0:after?29:ti;const d=D[cur];const w=weekOf(cur);
+ const remain=before?30:after?0:30-ti;const all=stats();const wk=stats(w.from,w.to);
+ const nextHard=D.find((x,i)=>i>=Math.max(ti,0)&&x[2]=='hard'&&!x[3].every(s=>slotDone(x[0],s)));
+ const recs=D.filter((x,i)=>i>(before?-1:ti)&&(x[2]=='rest'||x[2]=='rec')).slice(0,3);
+ const todayHead=before?`Programme starts ${fd(START,{weekday:'long',day:'numeric',month:'long'})} — first day preview`:after?'Block complete — last day shown':`Today · ${fd(d[0],{weekday:'long',day:'numeric',month:'long'})}`;
+ const [ll,lc]=LOADS[d[2]];
+ return `<section class="hero">
+ <div><p class="mute small" style="margin:0 0 8px">12 December 2026 – 10 January 2027 · 30 days</p>
+ <h1>Winter block: faster over 5,000 m</h1>
+ <p class="lede">Aerobic base, threshold and 5k-pace work built around water outings, strength and a Christmas break. ${before?'Starts tomorrow.':after?'All 30 days are complete.':`Day ${ti+1} of 30 · Week ${w.n}, ${w.name.toLowerCase()}.`}</p>
+ ${strip()}
+ <div class="grid g4" style="margin-top:26px">
+  <div class="kpi"><b>${remain}</b><span>days remaining</span></div>
+  <div class="kpi"><b>Wk ${w.n}</b><span>${w.dates}</span></div>
+  <div class="kpi"><b>${all.c}<em>/</em>${all.p}</b><span>sessions completed</span></div>
+  <div class="kpi"><b>${Math.round(all.c/all.p*100)}%</b><span>of block done</span></div>
+ </div>
+ <div class="bar" style="margin-top:12px"><i style="width:${all.c/all.p*100}%"></i></div>
+ </div>
+ <div class="card today-card">
+  <div class="dayhead"><span class="mute small" style="font-weight:650">${todayHead}</span><span class="load ${lc}">${ll}</span></div>
+  ${d[3].length?d[3].map(s=>sessRow(d[0],s)).join(''):`<h3 style="margin:10px 0 6px">Complete rest</h3>`}
+  <p class="small mute" style="margin:12px 0 14px">${esc(d[4])}</p>
+  <a class="btn pri" href="#${hid(d[0])}">Open full session details</a>
+ </div></section>
+ <section class="sec grid g2">
+ <div class="panel"><h2>Next hard session</h2>${nextHard?`<p class="mute small" style="margin:0">${fd(nextHard[0],{weekday:'long',day:'numeric',month:'long'})}</p>${nextHard[3].map(s=>`<h3 style="margin:6px 0 4px"><a href="#${hid(nextHard[0])}">${esc(S[s].title)}</a></h3><p class="small" style="margin:0">${S[s].tg.slice(0,2).map(t=>tok(t[1])).join(' · ')}</p>`).join('')}`:'<p class="mute">No hard sessions left in this block.</p>'}</div>
+ <div class="panel"><h2>Upcoming rest and recovery</h2>${recs.length?recs.map(x=>`<div class="srow t-${x[2]=='rest'?'rest':'recovery'}" style="padding:8px 0"><span class="sw"></span><div><h4><a href="#${hid(x[0])}">${fd(x[0],{weekday:'long',day:'numeric',month:'short'})}</a></h4><p>${LOADS[x[2]][0]}${x[3].length?' · '+esc(S[x[3][0]].title):''}</p></div></div>`).join(''):'<p class="mute">None left in this block.</p>'}</div>
+ </section>
+ <section class="sec"><h2>Week ${w.n} · ${w.name}</h2><p style="max-width:75ch;margin-top:-4px">${w.focus}</p>
+ <div class="grid g4" style="margin:18px 0">
+  <div class="kpi"><b>${hrs(wk.pm)}</b><span>planned training time</span></div>
+  <div class="kpi"><b>${km(wk.pe)} km</b><span>planned erg distance (approx.)</span></div>
+  <div class="kpi"><b>${wk.c}<em>/</em>${wk.p}</b><span>sessions completed this week</span></div>
+  <div class="kpi"><b>${D.slice(w.from,w.to+1).filter(x=>x[2]=='hard').length}</b><span>hard days this week</span></div>
+ </div>
+ ${weekList(w)}</section>
+ <section class="sec panel"><h2>Main objective</h2><p style="max-width:75ch;margin:0">Improve 5,000 m ergometer performance by raising aerobic capacity (steady state at ${mmss(z.r)}/500 m as the reference), extending the time you can hold threshold pace, and progressively building the volume completed at target 5k pace — from 4,500 m to 6,000 m — before a 5k time trial on 9 January. About 80% of training time is low intensity; hard days are spaced at least 48 hours apart.</p></section>`}
+function weekList(w){return `<div class="daylist">${D.slice(w.from,w.to+1).map(d=>{const t=dayType(d),[ll,lc]=LOADS[d[2]];
+ return `<a class="dayc t-${t}" href="#${hid(d[0])}"><div class="dd"><b>${fd(d[0],{weekday:'short',day:'numeric'})}</b><span>${fd(d[0],{month:'short'})}${d[1]=='away'?' · away':''}</span></div>
+ <ul>${d[3].length?d[3].map(s=>`<li><span class="chip t-${S[s].type}">${TYPES[S[s].type]}</span> ${esc(S[s].title)} <small>· ${S[s].mins}′</small> ${slotDone(d[0],s)?'<span class="ok">✓</span>':''}</li>`).join(''):`<li><span class="chip t-rest">Complete rest</span> ${d[0]=='2026-12-25'?'Christmas Day':d[0]=='2027-01-01'?'New Year’s Day':'No training'}</li>`}</ul>
+ <span class="load ${lc}">${ll}</span></a>`}).join('')}</div>`}
+let calW=null;
+function calendar(){const ti=tIdx();if(calW==null)calW=weekOf(Math.max(0,Math.min(29,ti))).n-1;const w=WEEKS[calW];
+ const first=pd('2026-12-07');let cells='';['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(x=>cells+=`<div class="hd">${x}</div>`);
+ for(let k=0;k<35;k++){const dt=new Date(first);dt.setDate(first.getDate()+k);const s=ky(dt),i=dayIdx(s),d=D[i];
+  if(i<0||i>29){cells+=`<div class="blank"></div>`;continue}
+  const t=dayType(d),dn=d[3].length&&d[3].every(x=>slotDone(s,x));
+  cells+=`<a href="#${hid(s)}" class="t-${t} ${i==ti?'today':''} ${dn?'dn':''} ${d[1]=='away'?'away':''} ${i>=w.from&&i<=w.to?'sel':''}" aria-label="${fd(s)}: ${TYPES[t]}"><span class="n">${dt.getDate()}${dt.getDate()==1||i==0?' '+fd(s,{month:'short'}):''}</span><span class="lb">${d[3].length?d[3].map(x=>esc(S[x].title.split(' — ')[0].split(' ').slice(0,3).join(' '))).join(' + '):'Rest'}</span><span class="ab">${TYPES[t].split(' ')[0]}</span></a>`}
+ return `<h1>Training calendar</h1><p class="lede">Every day from 12 December to 10 January. Select a day for full session details. Shaded days are away from home (no ergometer).</p>${legend()}
+ <div class="cal">${cells}</div>
+ <div class="wkbar"><h2>Week ${w.n} · ${w.name} <span class="mute" style="font-weight:500;font-size:16px">${w.dates}</span></h2>
+ <button class="btn" data-cw="-1" ${calW==0?'disabled':''} aria-label="Previous week">← Previous</button><button class="btn" data-cw="1" ${calW==3?'disabled':''} aria-label="Next week">Next →</button></div>
+ <p style="max-width:75ch;margin-top:0">${w.focus}</p>${weekList(w)}`}
+function blk(h,arr){return arr&&arr.length?`<div class="blk"><h4>${h}</h4><ul>${arr.map(x=>`<li>${tok(x)}</li>`).join('')}</ul></div>`:''}
+function mobHTML(id,open){const r=R[id];return `<details class="x" ${open?'open':''}><summary>${r.t} · ${r.m}</summary><div><p class="small mute" style="margin-top:0">${r.w}. <a href="#mobility-${id}">Open in mobility library</a></p><div class="mobex">${r.x.map(e=>`<div><b>${e[0]}</b><span class="dose">${e[1]}</span><p>${e[2]} <em>${e[3]}</em></p></div>`).join('')}</div></div></details>`}
+function sessHTML(d,sid,isAlt){const s=S[sid],k=d+'|'+sid,dn=!!st.done[k],lg=st.log[k]||{};
+ const main=s.ex?`<div class="blk"><h4>Main set — ${s.mode=='gym'&&s.title.startsWith('Body')?'circuit':'exercises'}</h4><table class="stack"><thead><tr><th>Exercise</th><th>Sets × reps</th><th>Rest</th><th>Coaching cue</th></tr></thead><tbody>${s.ex.map(e=>`<tr><td class="nw">${e[0]}</td><td>${e[1]}</td><td>${e[2]}</td><td>${e[3]}</td></tr>`).join('')}</tbody></table></div>`
+  :`<div class="blk"><h4>Main set</h4><ol class="steps">${s.main.map(m=>`<li class="${m[2]=='r'?'r':''}"><b>${tok(m[0])}</b><span>${tok(m[1])}</span></li>`).join('')}</ol></div>`;
+ const dl=s.mode=='run'?'Distance (km)':s.mode=='erg'?'Distance (m)':'Distance';
+ return `<article class="sess t-${s.type}" id="s-${sid}"><header class="sh"><div><span class="chip t-${s.type}">${TYPES[s.type]}</span> <span class="cat">${esc(s.cat)}</span>
+ <h3>${esc(s.title)}</h3><p class="meta">${esc(s.dur)}${s.ergM?` · ≈${km(s.ergM)} km on the erg incl. warm-up`:''}</p></div>
+ <button class="done ${dn?'on':''}" data-k="${k}" aria-pressed="${dn}">${dn?'Completed ✓':isAlt?'Mark alternative complete':'Mark complete'}</button></header>
+ <p class="obj"><b>Objective.</b> ${tok(s.obj)}</p>
+ <dl class="targets">${s.tg.map(([a,b])=>`<div><dt>${a}</dt><dd>${tok(b)}</dd></div>`).join('')}</dl>
+ ${blk('Warm-up',s.wu)}${main}
+ ${s.rest&&s.rest!='—'?`<div class="blk"><h4>Recovery between efforts</h4><p style="margin:0">${tok(s.rest)}</p></div>`:''}
+ ${blk('Cool-down',s.cd)}${blk('Coaching notes',s.notes)}
+ <div class="blk"><h4>Stretching and mobility for this session</h4>${s.mob.map(m=>mobHTML(m)).join('')}</div>
+ ${s.alt&&!isAlt?`<details class="x alt"><summary>If you can’t get on the water: ${esc(S[s.alt].title)}</summary><div>${sessHTML(d,s.alt,1)}</div></details>`:''}
+ <details class="x"><summary>Training log ${lg.at?'· saved':''}</summary><div><form class="logf" data-k="${k}">
+ <label>Duration (min)<input name="mins" inputmode="decimal" value="${esc(lg.mins)}" placeholder="${s.mins}"></label>
+ ${s.mode=='erg'||s.mode=='run'||s.mode=='water'?`<label>${dl}<input name="dist" inputmode="decimal" value="${esc(lg.dist)}" placeholder="${s.mode=='erg'?s.ergM:''}"></label>`:''}
+ ${s.mode=='erg'?`<label>Avg split (m:ss)<input name="split" value="${esc(lg.split)}" placeholder="2:08"></label>`:''}
+ <label>Avg heart rate<input name="hr" inputmode="numeric" value="${esc(lg.hr)}"></label>
+ <label>Session RPE (1–10)<input name="rpe" inputmode="numeric" value="${esc(lg.rpe)}"></label>
+ <label class="full">Notes<textarea name="notes">${esc(lg.notes)}</textarea></label>
+ <div class="full"><button class="btn pri" type="submit">Save log${dn?'':' and mark complete'}</button> ${lg.at?`<span class="small mute">Saved ${esc(new Date(lg.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span>`:''}</div>
+ </form></div></details></article>`}
+function dayView(s){const i=dayIdx(s),d=D[i];if(!d)return dashboard();const w=weekOf(i),[ll,lc]=LOADS[d[2]];const ti=tIdx();
+ const rest=!d[3].length;
+ return `<div class="dayhead"><a class="btn ghost" href="#calendar">← Calendar</a><div class="pager">
+ ${i>0?`<a class="btn" href="#${hid(D[i-1][0])}" aria-label="Previous day">← ${fd(D[i-1][0],{day:'numeric',month:'short'})}</a>`:''}
+ ${i<29?`<a class="btn" href="#${hid(D[i+1][0])}" aria-label="Next day">${fd(D[i+1][0],{day:'numeric',month:'short'})} →</a>`:''}</div></div>
+ <p class="mute small" style="margin:18px 0 6px">Day ${i+1} of 30 · Week ${w.n}, ${w.name} · ${d[1]=='away'?'Away from home (no ergometer)':'At home'}${i==ti?' · <b style="color:var(--red)">Today</b>':''}</p>
+ <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><h1>${fd(s,{weekday:'long',day:'numeric',month:'long'})}</h1><span class="load ${lc}">${ll}</span></div>
+ <p class="daynote">${esc(d[4])}</p>
+ ${rest?`<article class="sess t-rest" style="border-top-style:dashed"><h3>Complete rest day</h3><p class="obj">No training. Rest days are where the adaptations from the previous sessions are absorbed — they are part of the plan, not a gap in it.</p>
+ <div class="blk"><h4>Make the most of it</h4><ul><li>Sleep 8–9 hours.</li><li>Eat normally, with enough carbohydrate to refill after the last sessions and protein spread through the day.</li><li>Everyday walking is fine; no structured exercise.</li>${['2026-12-25','2027-01-01'].includes(s)?'<li>Enjoy the day — nothing to log.</li>':'<li>Optional: 10′ of gentle stretching from the recovery routine if you feel stiff.</li>'}</ul></div>
+ ${['2026-12-25','2027-01-01'].includes(s)?'':mobHTML('rec')}</article>`:d[3].map(x=>sessHTML(s,x)).join('')}`}
+function chartRows(rows,unit){const mx=Math.max(1,...rows.map(r=>r[1]));return `<div class="chart">${rows.map(r=>`<div class="crow"><span>${r[0]}</span><div class="tr"><i style="width:${r[1]/mx*100}%"></i><i style="width:${r[2]/mx*100}%"></i></div><span class="v">${r[3]}</span></div>`).join('')}</div>`}
+function progress(){const a=stats(),ti=tIdx();const ws=WEEKS.map(w=>({w,s:stats(w.from,w.to)}));
+ const dueSlots=slots().filter(x=>x.i<ti);const dueDone=dueSlots.filter(x=>slotDone(x.d,x.sid)).length;
+ const logs=Object.entries(st.log).filter(([k,v])=>v.at).sort((x,y)=>y[1].at-x[1].at).slice(0,12);
+ const plK5=slots().filter(x=>x.s.k5).length,plG=slots().filter(x=>x.s.mode=='gym').length;
+ return `<h1>Training progress</h1><p class="lede">Planned against completed. Everything here comes from what you mark complete and log — nothing is pre-filled. Completed erg distance uses your logged metres, or the planned estimate if you leave distance blank.</p>
+ <div class="grid g4" style="margin:26px 0">
+ <div class="kpi"><b>${a.c}<em>/</em>${a.p}</b><span>sessions completed / planned</span></div>
+ <div class="kpi"><b>${dueSlots.length?Math.round(dueDone/dueSlots.length*100)+'%':'—'}</b><span>consistency (sessions due so far)</span></div>
+ <div class="kpi"><b>${km(a.ce)} km</b><span>erg distance of ${km(a.pe)} km planned</span></div>
+ <div class="kpi"><b>${a.rk?a.rk.toFixed(1):'0'} km</b><span>running distance logged</span></div>
+ <div class="kpi"><b>${a.gym}<em>/</em>${plG}</b><span>strength sessions</span></div>
+ <div class="kpi"><b>${a.k5}<em>/</em>${plK5}</b><span>5k-specific sessions</span></div>
+ <div class="kpi"><b>${a.thr}<em>/</em>2</b><span>threshold sessions</span></div>
+ <div class="kpi"><b>${hrs(a.cm)}</b><span>training time of ${hrs(a.pm)}</span></div>
+ </div>
+ <section class="sec"><h2>Daily consistency</h2><div class="cons">${D.map((d,i)=>{const r=!d[3].length,n=d[3].filter(x=>slotDone(d[0],x)).length;const c=r?'rs':n==d[3].length?'dn':n?'pt':i<ti?'ms':'';return `<span class="${c}" title="${fd(d[0])}"></span>`}).join('')}</div>
+ <div class="lgd"><span><i style="background:var(--navyT)"></i>All sessions done</span><span><i style="background:var(--c-hard);opacity:.55"></i>Partly done</span><span><i style="border:1.5px solid var(--c-hard)"></i>Missed</span><span><i style="border:1.5px dashed var(--c-rest)"></i>Rest day</span><span><i style="background:var(--panel2)"></i>Upcoming</span></div></section>
+ <section class="sec grid g2">
+ <div><h2>Sessions by week</h2>${chartRows(ws.map(x=>[`Week ${x.w.n}`,x.s.p,x.s.c,`${x.s.c} / ${x.s.p}`]))}<div class="lgd"><span><i style="background:var(--c-recovery);opacity:.45"></i>Planned</span><span><i style="background:var(--navyT)"></i>Completed</span></div></div>
+ <div><h2>Training time by week</h2>${chartRows(ws.map(x=>[`Week ${x.w.n}`,x.s.pm,x.s.cm,`${hrs(x.s.cm)} / ${hrs(x.s.pm)}`]))}<div class="lgd"><span><i style="background:var(--c-recovery);opacity:.45"></i>Planned</span><span><i style="background:var(--navyT)"></i>Completed</span></div></div>
+ <div><h2>Erg distance by week</h2>${chartRows(ws.map(x=>[`Week ${x.w.n}`,x.s.pe,x.s.ce,`${km(x.s.ce)} / ${km(x.s.pe)} km`]))}<p class="small mute">Week 2 has a single erg session — 22 to 28 December is erg-free.</p></div>
+ <div><h2>Running distance by week</h2>${chartRows(ws.map(x=>[`Week ${x.w.n}`,Math.max(...ws.map(y=>y.s.rk),1),x.s.rk,`${x.s.rk.toFixed(1)} km`]))}<p class="small mute">Enter kilometres in each run’s training log to fill this chart.</p></div>
+ </section>
+ <section class="sec"><h2>Recent log entries</h2>${logs.length?`<table class="stack"><thead><tr><th>Date</th><th>Session</th><th>Time</th><th>Distance</th><th>Split</th><th>HR</th><th>RPE</th><th>Notes</th></tr></thead><tbody>${logs.map(([k,v])=>{const[d,sid]=k.split('|');return `<tr><td class="nw"><a href="#${hid(d)}">${fd(d)}</a></td><td>${esc(S[sid].title)}</td><td>${esc(v.mins)}</td><td>${esc(v.dist)}</td><td>${esc(v.split)}</td><td>${esc(v.hr)}</td><td>${esc(v.rpe)}</td><td>${esc(v.notes)}</td></tr>`}).join('')}</tbody></table>`:'<p class="mute">Your training log is empty. Open any session and use “Training log” to record time, distance, split, heart rate and RPE.</p>'}</section>`}
+let mobSel='dyn';
+function mobility(){return `<h1>Mobility library</h1><p class="lede">Four routines, organised by when to use them. Each session links to the routines it needs. Gym sessions use the dynamic warm-up before and post-erg stretching after.</p>
+ <div class="subnav" role="tablist">${Object.entries(R).map(([k,r])=>`<a href="#mobility-${k}" class="${k==mobSel?'on':''}" role="tab" aria-selected="${k==mobSel}">${r.grp}</a>`).join('')}</div>
+ ${(()=>{const r=R[mobSel];return `<div class="card"><h2 style="margin-bottom:4px">${r.t}</h2><p class="mute" style="margin-top:0">${r.w} · ${r.m} · ${r.x.length} exercises</p><div class="mobex">${r.x.map(e=>`<div><b>${e[0]}</b><span class="dose">${e[1]}</span><p>${e[2]} <em>Purpose: ${e[3]}</em></p></div>`).join('')}</div></div>`})()}`}
+function zones(){const z=Z(),hr=+st.set.hr;const rows=[
+ ['UT2','Aerobic base: long steady rowing, easy runs','{UT2}','18–20','3–4','{hUT2}','Full sentences'],
+ ['UT1','Upper aerobic: rate-and-rhythm work','{UT1}','20–22','5–6','{hUT1}','Short sentences'],
+ ['AT','Threshold: sustained hard intervals','{AT}','24–26','7','{hAT}','A few words'],
+ ['5k','Race pace and VO₂ work','{K5}','26–30','8–9','{hK5}','Not possible']];
+ const prog=[['19 Dec','Threshold 4 × 8′','32′ at AT',32/60,'t-steady'],['21 Dec','6 × 750 m','4,500 m at 5k pace',4500/6000,'t-hard'],['27 Dec','Hill reps (running)','8 × 60–75 s',.3,'t-run'],['30 Dec','Threshold 3 × 12′','36′ at AT',36/60,'t-steady'],['2 Jan','5 × 1,000 m','5,000 m at 5k pace',5000/6000,'t-hard'],['5 Jan','3 × 2,000 m','6,000 m at 5k pace',1,'t-hard'],['9 Jan','5,000 m test','Time trial',5000/6000,'t-hard']];
+ const loadCount=Object.keys(LOADS).map(k=>[k,D.filter(d=>d[2]==k).length]);
+ const sl=slots();const lowMin=sl.filter(x=>x.s.type!='hard').reduce((a,x)=>a+x.s.mins,0),allMin=sl.reduce((a,x)=>a+x.s.mins,0);
+ const chk=[
+  [D.length==30&&D.every((d,i)=>dayIdx(d[0])==i),'Every date from 12 December to 10 January has an entry (30 days)'],
+  [!D.find(d=>d[0]=='2026-12-25')[3].length&&!D.find(d=>d[0]=='2027-01-01')[3].length,'Christmas Day and New Year’s Day have no training'],
+  [!D.filter(d=>d[0]>='2026-12-22'&&d[0]<='2026-12-28').some(d=>d[3].some(x=>S[x].mode=='erg'||(S[x].alt&&S[S[x].alt].mode=='erg'))),'No erg sessions (including alternatives) between 22 and 28 December'],
+  [D.filter(d=>d[1]=='home'&&[0,4].includes(pd(d[0]).getDay())).every(d=>d[3].some(x=>S[x].mode=='water')),'A water session on every Thursday and Sunday at home'],
+  [D.filter(d=>d[3].some(x=>S[x].mode=='water')).every(d=>d[3].filter(x=>S[x].mode=='water').every(x=>S[x].alt)),'Every water session has an erg alternative'],
+  [D.filter(d=>d[1]=='away'&&[0,4].includes(pd(d[0]).getDay())).every(d=>d[3].some(x=>S[x].mode=='run')),'Away Thursdays and Sundays are replaced by running'],
+  [D.every((d,i)=>!(d[2]=='hard'&&D[i+1]&&D[i+1][2]=='hard')),'No two hard days back to back'],
+  [D.every((d,i)=>!(d[3].some(x=>x=='gymA'||x=='gymB')&&D[i+1]&&D[i+1][2]=='hard')),'No heavy leg session the day before a hard session'],
+  [WEEKS.every(w=>D.slice(w.from,w.to+1).some(d=>d[2]=='rest')),'At least one complete rest day every week']];
+ return `<h1>Zones and plan</h1><p class="lede">Your numbers drive the pace and heart-rate targets throughout the plan. Change them here and every session updates.</p>
+ <section class="sec card" style="margin-top:20px"><h2>Your numbers</h2><form id="setf" class="logf">
+ <label>Steady-state reference (m:ss /500 m)<input name="ref" value="${esc(st.set.ref)}" placeholder="2:08"></label>
+ <label>Maximum heart rate (bpm, optional)<input name="hr" inputmode="numeric" value="${esc(st.set.hr)}" placeholder="e.g. measured, not age-estimated"></label>
+ <label>30′ r20 benchmark, 15 Dec (metres)<input name="bench" inputmode="numeric" value="${esc(st.set.bench)}" placeholder="enter after the test"></label>
+ <label>5,000 m test, 9 Jan (m:ss.t)<input name="test" value="${esc(st.set.test)}" placeholder="enter after the test"></label>
+ <div class="full"><button class="btn pri" type="submit">Update targets</button></div></form>
+ <p class="small mute">${z.B?`Benchmark average split: <b>${mmss(z.B)}/500 m</b>. Threshold = benchmark split −2 to 0 s; 5k target = benchmark split −6 to −4 s.`:`Until you enter the 30′ r20 benchmark, threshold and 5k targets are provisional estimates relative to your steady reference (threshold ≈ 8–11 s faster, 5k ≈ 13–16 s faster). Use RPE to override them.`}
+ ${sec(st.set.test)?` 5k test: <b>${esc(st.set.test)}</b> = ${mmss(sec(st.set.test)/10)}/500 m average split. Suggested steady reference for the next block: ${rng(sec(st.set.test)/10+15,sec(st.set.test)/10+20)}/500 m, checked against heart rate.`:''}</p></section>
+ <section class="sec"><h2>Training zones</h2><table class="stack"><thead><tr><th>Zone</th><th>Used for</th><th>Pace</th><th>Rate</th><th>RPE</th><th>Heart rate</th><th>Talk test</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="nw">${r[0]}</td><td>${r[1]}</td><td>${tok(r[2])}</td><td>${r[3]}</td><td>${r[4]}</td><td>${tok(r[5])}</td><td>${r[6]}</td></tr>`).join('')}</tbody></table></section>
+ <section class="sec grid g2"><div><h2>How to adjust intensity</h2><ul>
+ <li><b>2:08 is a reference, not a rule.</b> On steady days, effort and heart rate decide. If you are tired, cold or under-slept, 2:10–2:14 at the right heart rate is the correct session.</li>
+ <li><b>Watch heart-rate drift.</b> If heart rate climbs more than about 10 bpm across a steady piece at the same split, slow down by 2–3 s.</li>
+ <li><b>Threshold should feel sustainable.</b> RPE 7, rhythmic breathing. If reps fade by more than 2 s, the target was too fast.</li>
+ <li><b>5k pace should be repeatable.</b> Every rep within 1 s of the others. Finish each 5k-pace session feeling you could do one more rep.</li>
+ <li><b>Heart rate lags.</b> On short reps (under 3′) use pace and RPE; heart rate is most useful on steady pieces.</li>
+ <li><b>Running heart rate</b> usually reads 5–10 bpm higher than rowing at the same effort.</li>
+ <li><b>Red flags:</b> resting heart rate 5+ bpm above normal, poor sleep, persistent soreness or a cold — replace the day’s session with UT2 or rest.</li></ul></div>
+ <div><h2>Weekly structure and rest</h2><ul>
+ <li><b>One complete rest day every week</b> (18 Dec, 25 Dec, 1 Jan, 6 Jan), plus active recovery on travel day and after the test. Two hard erg sessions, two water sessions and two to three strength sessions per home week is a heavy load — one full rest day lets it be absorbed without losing training continuity.</li>
+ <li><b>Two hard days per week</b>, never back to back; the remaining training days are low intensity or moderate.</li>
+ <li><b>Heavy leg sessions</b> come after a key session or before a rest day, never the day before threshold or 5k-pace work. Strength C (upper body) is the only gym work allowed the day before a key session.</li>
+ <li><b>Doubles</b> are on water days and steady days. Row first, lift second, ideally 3+ hours apart.</li>
+ <li><b>The Christmas week</b> doubles as a planned lighter week: four runs, two bodyweight circuits and one hill session keep fitness while you recover.</li>
+ <li><b>Test week</b> cuts strength to one reduced session and adds a primer the day before the test.</li></ul></div></section>
+ <section class="sec grid g2"><div><h2>5k progression</h2><div class="prog">${prog.map(p=>`<div><span><b>${p[0]}</b><br><span class="mute">${p[1]}</span></span><i class="${p[4]}" style="width:${Math.max(p[3]*100,30)}%;background:var(--c)">${p[2]}</i></div>`).join('')}</div></div>
+ <div><h2>Intensity distribution</h2><div class="prog">${loadCount.map(([k,n])=>`<div><span>${LOADS[k][0]}</span><i class="t-${k=='hard'?'hard':k=='rest'?'rest':k=='rec'?'recovery':'steady'}" style="width:${n/30*100*2.5}%;max-width:100%;background:var(--c);${k=='rest'?'color:var(--ink)':''}">${n} days</i></div>`).join('')}</div>
+ <p class="small mute">${Math.round(lowMin/allMin*100)}% of planned training time is outside hard sessions (warm-ups and cool-downs of hard sessions counted as hard).</p></div></section>
+ <section class="sec panel"><h2>Programme checks</h2><p class="small mute" style="margin-top:-6px">Computed from the plan data each time this page loads.</p><ul class="checks">${chk.map(c=>`<li class="${c[0]?'':'f'}">${c[1]}</li>`).join('')}</ul></section>
+ <section class="sec"><h2>Your data</h2><p class="small mute" style="margin-top:-6px">Completion and logs are saved in this browser only. Copy them to keep a backup.</p>
+ <button class="btn" id="copy">Copy training log</button> <button class="btn" id="reset">Reset all data</button>
+ <div class="confirm" id="rconf"><span>Delete all completions, logs and settings?</span><button class="btn pri" id="ryes">Yes, reset</button><button class="btn" id="rno">Cancel</button></div></section>`}
+/* ================= ROUTER ================= */
+function render(keep){const h=location.hash.slice(1)||'dashboard';let v=h,html;
+ if(h.startsWith('day-')){const s=h.slice(4).replace(/(\d{4})(\d{2})(\d{2})/,'$1-$2-$3');html=dayView(s);v='calendar'}
+ else if(h.startsWith('mobility')){mobSel=R[h.split('-')[1]]?h.split('-')[1]:mobSel;html=mobility();v='mobility'}
+ else html=({dashboard,calendar,progress,zones}[h]||dashboard)();
+ const y=scrollY;$('#app').innerHTML=html;
+ if(!['calendar','progress','mobility','zones'].includes(v))v='dashboard';document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));
+ if(keep)scrollTo(0,y);else scrollTo(0,0)}
+addEventListener('hashchange',()=>render());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k].done,[data-k].tick');
+ if(b){e.preventDefault();const k=b.dataset.k;if(st.done[k])delete st.done[k];else st.done[k]=Date.now();save();toast(st.done[k]?'Marked complete':'Marked not complete');
+  const opens=[...document.querySelectorAll('details[open]')].map(x=>x.querySelector('summary').textContent);render(true);
+  document.querySelectorAll('details').forEach(x=>{if(opens.includes(x.querySelector('summary').textContent))x.open=true});return}
+ const cw=e.target.closest('[data-cw]');if(cw){calW=Math.max(0,Math.min(3,calW+ +cw.dataset.cw));render(true);return}
+ if(e.target.id=='reset'){$('#rconf').classList.add('on');return}
+ if(e.target.id=='rno'){$('#rconf').classList.remove('on');return}
+ if(e.target.id=='ryes'){st={done:{},log:{},set:{ref:'2:08',hr:'',bench:'',test:''}};save();render(true);toast('All data reset');return}
+ if(e.target.id=='copy'){const txt=JSON.stringify(st,null,1);navigator.clipboard.writeText(txt).then(()=>toast('Copied to clipboard'),()=>toast('Copy was blocked by the browser'));return}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,fd2=Object.fromEntries(new FormData(f));
+ if(f.id=='setf'){if(fd2.ref&&!sec(fd2.ref)){toast('Reference must look like 2:08');return}st.set={...st.set,...fd2};save();render(true);toast('Targets updated');return}
+ const k=f.dataset.k;st.log[k]={...fd2,at:Date.now()};st.done[k]=st.done[k]||Date.now();save();
+ render(true);toast('Log saved')});
+render();
+}
+</script>
+</body>
+</html>
