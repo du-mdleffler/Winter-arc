@@ -57,6 +57,7 @@ nav a.on{background:#fff;color:var(--navy)}
 .fig .bn{stroke:var(--fig);stroke-linecap:round;stroke-linejoin:round;fill:none}
 .fig .bf{stroke:var(--fig2);stroke-linecap:round;fill:none}
 .fig .hd{fill:var(--fig)}
+.fig .sn{fill:var(--fig)}.fig .sf{fill:var(--fig2)}.fig .jd{fill:var(--stage)}
 .fig .gd{stroke:var(--gnd);stroke-width:2}
 .fig .pr{stroke:var(--gnd);fill:none;stroke-width:4;stroke-linecap:round}
 .fig .bx{fill:var(--gnd)}
@@ -197,7 +198,7 @@ const LB={t:180,h:180,lF:[0,0,-90],lN:[0,0,-90],aN:[0,0],aF:[0,0]};
 const HOOK={...LB,lN:[-45,105,0],lF:[-45,105,0]};
 const E={
 'leg-swing-fb':{n:'Leg swings: front to back',ty:'Dynamic',ar:['Hips','Hamstrings'],an:'ankleF',tm:[.7,.05],
- kf:[{t:-88,lN:[140,105,40],aN:[2,0],aF:[100,95]},{t:-95,lN:[35,52,-25],aN:[2,0],aF:[80,85]}],pr:{wall:['wristN',0,4]},
+ kf:[{t:-86,lN:[116,150,65],aN:[2,0],aF:[100,95]},{t:-94,lN:[30,55,-30],aN:[2,0],aF:[80,82]}],pr:{wall:['wristN',0,4]},
  mu:{s:['hams:N','hipflex:N'],a:['glutes:N']},dose:'10 each leg',
  how:['Stand side-on or facing a wall with one hand on it for balance.','Swing the outside leg forward and back in a relaxed arc.','Start small and let the range grow with each swing; keep the pelvis level and the torso tall.'],
  feel:'A growing, easy stretch at the back of the thigh on the forward swing and the front of the hip on the back swing.',avoid:'Arching the lower back to get the leg further behind you.',why:'Opens hip flexion and extension so you reach full compression at the catch without forcing it.'},
@@ -207,17 +208,17 @@ const E={
  how:['Face a wall with both hands on it, or hands on hips.','Swing one leg across the front of your body, then out to the side.','Keep the standing knee soft and the hips square to the front.'],
  feel:'The inner thigh opening on the outward swing and the outer hip on the cross-over.',avoid:'Twisting the pelvis to fake the range.',why:'Mobilises the hip in the side-to-side plane that rowing never trains.'},
 'wgs':{n:'World’s greatest stretch',ty:'Dynamic',ar:['Hips','Hamstrings','Back'],an:'ankleN',tm:[1.3,1.1],
- kf:[{t:-15,h:20,lN:[10,90,0],lF:[140,160,150],aN:[92,90],aF:[92,90]},{t:-15,h:-55,lN:[10,90,0],lF:[140,160,150],aN:[92,90],aF:[-95,-95]},{t:10,h:40,lN:[45,60,0],lF:[120,150,150],aN:[95,92],aF:[95,92]}],
+ kf:[{t:-15,h:20,lN:[10,90,0],lF:[140,160,70],aN:[92,90],aF:[92,90]},{t:-15,h:-55,lN:[10,90,0],lF:[140,160,70],aN:[92,90],aF:[-95,-95]},{t:10,h:40,lN:[45,60,0],lF:[120,150,60],aN:[95,92],aF:[95,92]}],
  mu:{s:['hipflex:F','hams:N','tspine'],a:['glutes:F']},dose:'4 each side',
  how:['Step into a long lunge and place both hands on the floor inside the front foot.','Rotate the inside arm up to the ceiling, following your hand with your eyes.','Return the hand to the floor, shift the hips back and straighten the front leg.'],
  feel:'Front of the back hip, mid-back rotation, then the hamstring of the front leg.',avoid:'Letting the back knee collapse to the floor; keep it lifted and the glute squeezed.',why:'Hip flexors, hamstrings and thoracic rotation in one movement: the fastest full-body opener before rowing.'},
 'inchworm':{n:'Inchworm walk-out',ty:'Dynamic',ar:['Hamstrings','Core','Shoulders'],an:'ankleN',tm:[1.6,.5],
- kf:[{t:70,h:85,aN:[30,40],aF:[30,40],lN:[90,90,0],lF:[90,90,0]},{t:-15,h:-5,aN:[92,90],aF:[92,90],lN:[148,148,110],lF:[148,148,110]}],
+ kf:[{t:55,h:70,aN:[50,55],aF:[50,55],lN:[90,90,0],lF:[90,90,0]},{t:-15,h:-5,aN:[92,90],aF:[92,90],lN:[148,148,110],lF:[148,148,110]}],
  mu:{s:['hams'],a:['core','shoulders']},dose:'6 reps',
  how:['Stand tall, fold forward and place your hands on the floor, bending the knees only as much as you need.','Walk the hands out to a long plank with shoulders over wrists.','Walk the hands back towards the feet and roll up to standing.'],
  feel:'Hamstrings lengthening under load, then the trunk working to hold the plank.',avoid:'Hips sagging in the plank.',why:'Wakes up the hamstrings and the trunk together, the way they work at the catch.'},
 'sl-rdl':{n:'Single-leg RDL reach',ty:'Activation',ar:['Hamstrings','Glutes'],an:'ankleF',tm:[1.3,.5],
- kf:[{aN:[95,90],aF:[95,90]},{t:5,h:20,aN:[90,90],aF:[90,90],lF:[96,86,0],lN:[178,178,95]}],
+ kf:[{aN:[95,90],aF:[95,90]},{t:5,h:20,aN:[90,90],aF:[90,90],lF:[82,96,0],lN:[176,178,95]}],
  mu:{s:['hams:F'],a:['glutes:F']},dose:'8 each leg',
  how:['Balance on one leg with a soft knee.','Hinge forward from the hip, reaching your hands towards the floor as the free leg extends behind you.','Keep the hips square, then drive the standing hip forward to return.'],
  feel:'A strong stretch and work in the hamstring and glute of the standing leg.',avoid:'Rotating the hips open towards the lifted leg.',why:'Rehearses the hip hinge and switches on the posterior chain that drives the stroke.'},
@@ -232,9 +233,9 @@ const E={
  how:['Place a mini-band just above the knees and sink into a quarter squat.','Step sideways, keeping tension on the band and toes pointing forward.','Stay low and even; do not let the knees cave inwards.'],
  feel:'A burn on the outside of the hips.',avoid:'Standing up tall between steps.',why:'Activates the glute medius for knee and pelvis stability under heavy leg drive.'},
 't-rot':{n:'Quadruped thoracic rotation',ty:'Dynamic',ar:['Back','Shoulders'],an:'kneeN',tm:[1.2,.6],
- kf:[{...Q,aF:[110,-150],h:70},{...Q,t:-12,aF:[-100,150],h:-30}],
+ kf:[{...Q,aF:[122,126],h:75},{...Q,t:-12,aF:[-95,-96],h:-30}],
  mu:{s:['tspine'],a:['upperback']},dose:'8 each side',
- how:['Start on hands and knees, one hand behind your head.','Rotate the elbow down towards the opposite wrist.','Then rotate it up towards the ceiling, following with your eyes. Hips stay still.'],
+ how:['Start on hands and knees.','Reach one arm under your body towards the opposite side.','Then sweep it up towards the ceiling, rotating through the mid-back and following your hand with your eyes. Hips stay still.'],
  feel:'Rotation through the mid-back, between the shoulder blades.',avoid:'Shifting the hips to fake the rotation.',why:'Lets you sit tall at the catch without rounding the lower back.'},
 'wall-slide':{n:'Wall slides',ty:'Activation',ar:['Shoulders','Back'],v:'front',an:'ankleN',tm:[1.4,.4],
  kf:[{aN:[0,-90],aF:[180,-90]},{aN:[-55,-75],aF:[-125,-105]}],
@@ -247,32 +248,32 @@ const E={
  how:['Lie on your back and loop a towel or strap around one foot.','Raise the straight leg until you feel a stretch; keep the other leg long on the floor.','Breathe out and ease the leg a little closer every few breaths.'],
  feel:'A long stretch down the back of the thigh, sometimes into the calf.',avoid:'Bending the knee or lifting the hips off the floor.',why:'Restores hamstring length lost to thousands of compressed strokes.'},
 'hk-hipflex':{n:'Half-kneeling hip flexor stretch',ty:'Stretch',ar:['Hips','Quads'],an:'ankleN',tm:[1.6,2],
- kf:[{t:-90,lN:[0,90,0],lF:[100,180,180],aN:[50,20],aF:[90,90]},{t:-96,lN:[-6,76,0],lF:[124,180,180],aN:[45,10],aF:[-80,-85]}],
+ kf:[{t:-90,lN:[0,90,0],lF:[100,180,180],aN:[50,20],aF:[90,90]},{t:-96,lN:[-6,76,0],lF:[118,180,180],aN:[45,10],aF:[-80,-85]}],
  mu:{s:['hipflex:F','quads:F'],a:['glutes:F']},dose:'45 s each side',
  how:['Kneel on one knee with the other foot forward, both knees at 90°.','Tuck the pelvis under by squeezing the glute of the back leg.','Shift gently forward and reach the same-side arm overhead.'],
  feel:'The front of the hip of the kneeling leg.',avoid:'Arching the lower back instead of tucking the pelvis.',why:'Opens hip flexors that shorten with every compressed stroke.'},
 'fig4':{n:'Figure-4 glute stretch',ty:'Stretch',ar:['Glutes','Hips'],an:'H',tm:[1.6,2.2],
- kf:[{...LB,lF:[-60,25,-60],lN:[-82,4,-82],aN:[-30,-20],aF:[-30,-20]},{...LB,lF:[-82,6,-82],lN:[-102,-12,-102],aN:[-48,-10],aF:[-48,-10]}],
+ kf:[{...LB,lF:[-60,25,-60],lN:[-82,4,-82],aN:[-28,-40],aF:[-28,-40]},{...LB,lF:[-82,6,-82],lN:[-102,-12,-102],aN:[-40,-58],aF:[-40,-58]}],
  mu:{s:['glutes:N'],a:[]},dose:'45 s each side',
  how:['Lie on your back and cross one ankle over the opposite knee.','Thread your hands behind the supporting thigh.','Pull the thigh towards your chest until you feel the stretch.'],
  feel:'Deep in the glute and outer hip of the crossed leg.',avoid:'Lifting the head and shoulders off the floor.',why:'Releases the glutes and deep hip rotators after hard leg work.'},
 'child':{n:'Child’s pose with reach',ty:'Stretch',ar:['Back','Shoulders'],an:'kneeN',tm:[1.8,2],
- kf:[{t:-75,h:-70,lN:[20,180,180],lF:[20,180,180],aN:[90,92],aF:[90,92]},{t:10,h:22,tb:4,lN:[20,180,180],lF:[20,180,180],aN:[3,0],aF:[3,0]}],
+ kf:[{t:-75,h:-70,lN:[20,180,180],lF:[20,180,180],aN:[90,92],aF:[90,92]},{t:2,h:15,tb:4,lN:[20,180,180],lF:[20,180,180],aN:[0,-4],aF:[0,-4]}],
  mu:{s:['lats','lowback'],a:[]},dose:'60 s',
  how:['Kneel and sit back on your heels.','Walk your hands forward and let your chest sink towards the floor.','Walk both hands to one side to stretch the opposite side, then switch.'],
  feel:'Length through the lats, the sides of the trunk and the lower back.',avoid:'Holding your breath; breathe into your back.',why:'Decompresses the spine and lengthens the lats after the drive.'},
 'knees-chest':{n:'Knees to chest',ty:'Stretch',ar:['Back','Glutes'],an:'H',tm:[1.5,2],
- kf:[{...LB,lN:[-55,35,-55],lF:[-55,35,-55],aN:[-20,40],aF:[-20,40]},{...LB,lN:[-96,-2,-96],lF:[-96,-2,-96],aN:[-42,30],aF:[-42,30]}],
+ kf:[{...LB,lN:[-55,35,-55],lF:[-55,35,-55],aN:[-25,-32],aF:[-25,-32]},{...LB,lN:[-96,-2,-96],lF:[-96,-2,-96],aN:[-42,-50],aF:[-42,-50]}],
  mu:{s:['lowback','glutes'],a:[]},dose:'45 s',
  how:['Lie on your back and hug both knees towards your chest.','Let the lower back sink into the floor.','Rock gently side to side if it feels good.'],
  feel:'A gentle release across the lower back.',avoid:'Pulling the head up; keep it relaxed on the floor.',why:'Simple lower-back relief after long steady sessions.'},
 'door-lat':{n:'Doorframe lat stretch',ty:'Stretch',ar:['Back','Shoulders'],an:'ankleN',tm:[1.5,2],
- kf:[{t:-88,aN:[-72,-68],aF:[-72,-68]},{t:-22,h:-5,aN:[-12,-8],aF:[-12,-8],lN:[76,104,0],lF:[76,104,0]}],pr:{wall:['wristN',1,5]},
+ kf:[{t:-88,aN:[-72,-74],aF:[-72,-74]},{t:-22,h:-5,aN:[-12,-14],aF:[-12,-14],lN:[76,104,0],lF:[76,104,0]}],pr:{wall:['wristN',1,5]},
  mu:{s:['lats'],a:[]},dose:'30 s each side',
  how:['Hold a doorframe or post at head height with one or both hands.','Sit the hips back and away, letting the arms straighten.','Lean the hips slightly away from the holding side to bias one lat.'],
  feel:'A stretch running from the armpit down the side of the back.',avoid:'Shrugging; keep the shoulder away from the ear.',why:'The lats drive the finish; keeping them long protects the shoulders and ribs.'},
 'thread-needle':{n:'Thread the needle',ty:'Stretch',ar:['Back','Shoulders'],an:'kneeN',tm:[1.5,2],
- kf:[{...Q},{...Q,t:2,h:85,aN:[100,176],aF:[95,92]}],
+ kf:[{...Q},{...Q,t:2,h:85,aN:[160,168],aF:[95,90]}],
  mu:{s:['upperback'],a:[]},dose:'30 s each side',
  how:['Start on hands and knees.','Slide one arm under your body, palm up, lowering that shoulder and the side of your head to the floor.','Breathe into the back of the shoulder, then switch sides.'],
  feel:'Behind the shoulder and between the shoulder blades.',avoid:'Shifting the hips sideways.',why:'Releases the upper back and rear shoulder after long sessions.'},
@@ -282,12 +283,12 @@ const E={
  how:['Place your hands on a wall and step one foot back.','Keep the back leg straight and the heel down.','Lean in until you feel the stretch.'],
  feel:'The upper part of the calf.',avoid:'Letting the back heel lift or the foot turn out.',why:'Running loads the gastrocnemius far more than rowing.'},
 'calf-bent':{n:'Wall calf stretch: bent knee',ty:'Stretch',ar:['Calves'],an:'ankleF',tm:[1.6,2],
- kf:[{t:-72,h:-75,aN:[-5,-5],aF:[-5,-5],lN:[70,100,0],lF:[100,128,0]},{t:-68,h:-72,aN:[-2,-2],aF:[-2,-2],lN:[62,104,0],lF:[95,134,0]}],pr:{wall:['wristN',0,4]},
+ kf:[{t:-72,h:-75,aN:[-5,-5],aF:[-5,-5],lN:[70,100,0],lF:[100,124,0]},{t:-68,h:-72,aN:[-2,-2],aF:[-2,-2],lN:[62,104,0],lF:[97,128,0]}],pr:{wall:['wristN',0,4]},
  mu:{s:['soleus:F'],a:[]},dose:'40 s each leg',
  how:['Same position as the straight-knee stretch.','Bend the back knee, keeping the heel on the floor.','Sink the knee forward and down.'],
  feel:'Lower in the calf, towards the Achilles.',avoid:'Rolling onto the outside of the foot.',why:'Targets the soleus and Achilles, common sites of running niggles.'},
 'quad-stand':{n:'Standing quad stretch',ty:'Stretch',ar:['Quads','Hips'],an:'ankleF',tm:[1.5,2],
- kf:[{lN:[98,-118,-30],aN:[105,95],aF:[90,90]},{lN:[114,-98,-10],aN:[112,100],aF:[80,90]}],
+ kf:[{lN:[100,-105,-145],aN:[118,100],aF:[90,88]},{lN:[115,-92,-132],aN:[120,104],aF:[84,80]}],
  mu:{s:['quads:N','hipflex:N'],a:[]},dose:'40 s each leg',
  how:['Stand on one leg, holding a wall if needed.','Hold the other ankle behind you, knees together.','Tuck the pelvis under and push the knee gently back.'],
  feel:'The front of the thigh and hip.',avoid:'Arching the back or letting the knee drift forward.',why:'Releases the quads after impact loading.'},
@@ -297,7 +298,7 @@ const E={
  how:['Place one heel on a low step with the leg straight.','Hinge forward from the hips with a flat back.','Stop when you feel the stretch; do not reach for the toes.'],
  feel:'The back of the raised thigh.',avoid:'Rounding the spine to go further.',why:'Hamstrings after running, without lying on a cold floor.'},
 'pigeon':{n:'Pigeon stretch',ty:'Stretch',ar:['Glutes','Hips'],an:'kneeN',tm:[1.8,2.2],
- kf:[{t:-65,h:-70,lN:[25,175,175],lF:[165,178,180],aN:[92,90],aF:[92,90]},{t:15,h:25,tb:4,lN:[25,175,175],lF:[165,178,180],aN:[5,0],aF:[5,0]}],
+ kf:[{t:-50,h:-62,lN:[25,175,175],lF:[165,178,180],aN:[92,90],aF:[92,90]},{t:5,h:18,tb:4,lN:[25,175,175],lF:[165,178,180],aN:[5,0],aF:[5,0]}],
  mu:{s:['glutes:N','hipflex:F'],a:[]},dose:'60 s each side',
  how:['From hands and knees, bring one knee forward behind the wrist and angle the shin across.','Extend the other leg straight back.','Keep the hips square, then fold forward over the front leg.'],
  feel:'Deep in the glute of the front leg, and the front of the back hip.',avoid:'Twisting onto the hip of the front leg.',why:'The deepest glute and hip-rotator release in the library.'},
@@ -312,7 +313,7 @@ const E={
  how:['Sit with knees bent and feet wide apart, hands behind you.','Let both knees drop to one side so each bends to 90°.','Lift them through the middle and drop them to the other side.'],
  feel:'Rotation at both hips, inwards on one side and outwards on the other.',avoid:'Collapsing backwards; sit as tall as you can.',why:'Hip rotation keeps the knees tracking well through the drive.'},
 'couch':{n:'Couch stretch',ty:'Stretch',ar:['Quads','Hips'],an:'kneeF',tm:[1.8,2.2],
- kf:[{t:-55,h:-50,lN:[0,90,0],lF:[95,-90,-90],aN:[55,30],aF:[55,30]},{t:-96,h:-90,lN:[-5,85,0],lF:[106,-88,-88],aN:[78,20],aF:[78,20]}],pr:{wall:['kneeF',0,-8]},
+ kf:[{t:-55,h:-50,lN:[0,90,0],lF:[112,-88,-88],aN:[55,30],aF:[55,30]},{t:-96,h:-90,lN:[-5,85,0],lF:[118,-86,-86],aN:[78,20],aF:[78,20]}],pr:{wall:['kneeF',0,-8]},
  mu:{s:['quads:F','hipflex:F'],a:['glutes:F']},dose:'60 s each side',
  how:['Kneel with your back knee against a wall or sofa and the shin running up it.','Step the other foot forward into a lunge.','Squeeze the back glute and lift the chest upright.'],
  feel:'An intense stretch through the front of the thigh and hip.',avoid:'Arching the lower back to get upright.',why:'The best antidote to travel and long sitting.'},
@@ -327,7 +328,7 @@ const E={
  how:['Stand with feet slightly wider than hips, toes turned out a little.','Sink as low as you can with heels down.','Press the knees out with your elbows; hold a support if needed.'],
  feel:'Ankles, inner thighs and hips opening.',avoid:'Letting the heels lift.',why:'Builds the ankle and hip range you need for full compression.'},
 'dead-bug':{n:'Slow dead bug',ty:'Activation',ar:['Core'],an:'H',tm:[1.5,.6],
- kf:[{...LB,lN:[-90,0,-80],lF:[-90,0,-80],aN:[-90,-90],aF:[-90,-90]},{...LB,lN:[-90,0,-80],lF:[-10,-5,-90],aN:[175,180],aF:[-90,-90]}],
+ kf:[{...LB,lN:[-90,0,-80],lF:[-90,0,-80],aN:[-90,-90],aF:[-90,-90]},{...LB,lN:[-90,0,-80],lF:[-10,-5,-90],aN:[175,172],aF:[-90,-90]}],
  mu:{s:[],a:['core']},dose:'8 each side',
  how:['Lie on your back, arms up and knees at 90° above the hips.','Exhale fully and lower the opposite arm and leg towards the floor.','Return and switch sides; the lower back stays pressed down.'],
  feel:'Deep abdominal work, not the hip flexors.',avoid:'The lower back lifting off the floor.',why:'Trunk control that transfers the leg drive to the handle.'},
@@ -341,8 +342,8 @@ const E={
  mu:{s:[],a:['obliques','glutes:N','shoulders']},dose:'30 s each side',
  how:['Lie on your side propped on your forearm, elbow under the shoulder.','Lift the hips until the body is a straight line from head to heels.','Hold, breathing steadily, then switch sides.'],
  feel:'The side of the trunk and the hip underneath working.',avoid:'Hips sagging or rolling forward.',why:'Lateral trunk strength protects the back and ribs.'},
-'arm-circles':{n:'Arm circles',ty:'Dynamic',ar:['Shoulders'],an:'ankleN',tm:[.45,0],
- kf:[{aN:[90,90],aF:[-90,-90]},{aN:[0,0],aF:[-180,-180]},{aN:[-90,-90],aF:[90,90]},{aN:[-180,-180],aF:[0,0]}],
+'arm-circles':{n:'Arm circles',ty:'Dynamic',ar:['Shoulders'],v:'front',an:'ankleN',tm:[.5,0],
+ kf:[{aN:[75,78],aF:[105,102],lF:[90,90,180]},{aN:[5,8],aF:[175,172],lF:[90,90,180]},{aN:[-70,-72],aF:[-110,-108],lF:[90,90,180]},{aN:[5,8],aF:[175,172],lF:[90,90,180]}],
  mu:{s:[],a:['shoulders','upperback']},dose:'10 each direction',
  how:['Stand tall with arms long.','Draw large, slow circles with straight arms.','Reverse direction halfway.'],
  feel:'Warmth spreading through the shoulders.',avoid:'Arching the lower back as the arms go overhead.',why:'A quick shoulder wake-up for mornings and before the water.'},
@@ -351,10 +352,10 @@ const E={
  mu:{s:['lats','obliques'],a:[]},dose:'30 s each side',
  how:['Stand tall with feet hip-width and arms overhead.','Reach up and over to one side, keeping both feet grounded.','Breathe into the long side, then switch.'],
  feel:'Along the side of the trunk and under the arm.',avoid:'Leaning forward or back.',why:'Lengthens the lats and obliques after a night’s sleep or a long sit.'},
-'pec-door':{n:'Doorway chest stretch',ty:'Stretch',ar:['Shoulders'],an:'ankleF',tm:[1.6,2],
- kf:[{lN:[72,100,0],lF:[106,82,0],aN:[178,-90],aF:[90,90]},{t:-84,lN:[66,104,0],lF:[112,78,0],aN:[194,-78],aF:[90,90]}],pr:{wall:['elbowN',0,-6]},
+'pec-door':{n:'Wall chest stretch',ty:'Stretch',ar:['Shoulders'],an:'ankleF',tm:[1.6,2],
+ kf:[{lN:[72,100,0],lF:[106,118,0],aN:[182,180],aF:[90,90]},{t:-84,lN:[66,104,0],lF:[112,122,0],aN:[194,192],aF:[90,90]}],pr:{wall:['wristN',0,-6]},
  mu:{s:['chest','shoulders'],a:[]},dose:'30 s each side',
- how:['Place your forearm on a doorframe, elbow at shoulder height.','Step through with the same-side leg.','Turn the chest gently away until you feel the stretch.'],
+ how:['Stand side-on to a wall or doorframe and place your palm on it just behind you at shoulder height, arm straight.','Step forward with the same-side leg.','Turn the chest gently away from the wall until you feel the stretch.'],
  feel:'Across the front of the chest and shoulder.',avoid:'Pushing into pain at the front of the shoulder.',why:'Balances all the pulling in rowing and lifting.'},
 'ankle-rock':{n:'Knee-to-wall ankle rocks',ty:'Dynamic',ar:['Calves'],an:'ankleN',tm:[1,.4],
  kf:[{t:-90,lN:[0,90,0],lF:[100,180,180],aN:[45,10],aF:[90,90]},{t:-88,lN:[-8,64,0],lF:[114,180,180],aN:[40,5],aF:[80,80]}],pr:{wall:['toeN',0,10]},
@@ -362,7 +363,7 @@ const E={
  how:['Half-kneel facing a wall with the front toes a hand’s width from it.','Drive the front knee forward towards the wall, heel down.','Rock back and repeat; move the foot back as you get looser.'],
  feel:'The ankle and lower calf of the front leg.',avoid:'The heel lifting or the knee caving inwards.',why:'Ankle range is the hidden limit on full compression and on running.'},
 'legs-wall':{n:'Legs up the wall',ty:'Breathing',ar:['Hamstrings','Back'],an:'H',tm:[2.6,1],
- kf:[{...LB,lN:[-90,-90,0],lF:[-88,-88,0],aN:[160,170],aF:[160,170]},{...LB,tb:-5,lN:[-90,-90,0],lF:[-88,-88,0],aN:[160,170],aF:[160,170]}],pr:{wall:['ankleN',0,9]},
+ kf:[{...LB,lN:[-90,-90,180],lF:[-88,-88,182],aN:[160,165],aF:[160,165]},{...LB,tb:-5,lN:[-90,-90,180],lF:[-88,-88,182],aN:[160,165],aF:[160,165]}],pr:{wall:['ankleN',0,9]},
  mu:{s:['hams'],a:['core']},dose:'2 minutes',
  how:['Sit side-on to a wall, then swing your legs up it as you lie back.','Let the arms rest wide, palms up.','Breathe slowly and let the legs feel heavy.'],
  feel:'A gentle hamstring stretch and heavy, relaxed legs.',avoid:'Scrolling on your phone; this is for winding down.',why:'Calms you down before sleep after a hard day.'}
@@ -415,16 +416,30 @@ function musclePath(J,p,part,s){const [kind,side,a,b]=part;const g=seg(J,p,kind,
  for(let i=0;i<=6;i++){const u=a+(b-a)*i/6;let pt,tg;
   if(g.C){pt=quadPt(g.P,g.C,g.Q,u);const e=quadPt(g.P,g.C,g.Q,Math.min(1,u+.01)),f=quadPt(g.P,g.C,g.Q,Math.max(0,u-.01));tg=[e[0]-f[0],e[1]-f[1]]}
   else{pt=[g.P[0]+(g.Q[0]-g.P[0])*u,g.P[1]+(g.Q[1]-g.P[1])*u];tg=[g.Q[0]-g.P[0],g.Q[1]-g.P[1]]}
-  const L=Math.hypot(tg[0],tg[1])||1;const n=[tg[1]/L,-tg[0]/L];pts.push(add(pt,n,side*(g.C?4.6:2.4)))}
- return {d:'M'+pts.map(q=>f1(q[0])+' '+f1(q[1])).join('L'),w:g.C?8:6}}
+  const L=Math.hypot(tg[0],tg[1])||1;const n=[tg[1]/L,-tg[0]/L];pts.push(add(pt,n,side*(g.C?4.8:(kind=='th'?2.6:1.8))))}
+ return {d:'M'+pts.map(q=>f1(q[0])+' '+f1(q[1])).join('L'),w:g.C?8.5:(kind=='th'?7:5)}}
 function line(a,b,cls,w){return `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" class="${cls}" stroke-width="${w}"/>`}
 function limb(J,s,cls){return `<path d="M${f1(J['S'+s][0])} ${f1(J['S'+s][1])}L${f1(J['elbow'+s][0])} ${f1(J['elbow'+s][1])}L${f1(J['wrist'+s][0])} ${f1(J['wrist'+s][1])}" class="${cls}" stroke-width="9"/>`}
 function leg(J,s,cls){return `<path d="M${f1(J['H'+s][0])} ${f1(J['H'+s][1])}L${f1(J['knee'+s][0])} ${f1(J['knee'+s][1])}L${f1(J['ankle'+s][0])} ${f1(J['ankle'+s][1])}L${f1(J['toe'+s][0])} ${f1(J['toe'+s][1])}" class="${cls}" stroke-width="11"/>`}
+const pt=q=>f1(q[0])+' '+f1(q[1]);
+function taper(P,Q,r1,r2,cls){const dx=Q[0]-P[0],dy=Q[1]-P[1],l=Math.hypot(dx,dy)||1,n=[-dy/l,dx/l];
+ return `<path d="M${pt(add(P,n,r1))}L${pt(add(Q,n,r2))}L${pt(add(Q,n,-r2))}L${pt(add(P,n,-r1))}Z" class="${cls}"/><circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="${r1}" class="${cls}"/><circle cx="${f1(Q[0])}" cy="${f1(Q[1])}" r="${r2}" class="${cls}"/>`}
+const PROF=[[0,10],[.35,8],[.72,10.8],[1,8.6]],PROFF=[[0,12.5],[.4,9.8],[.78,13.5],[1,12.5]];
+function prof(P,s){for(let i=1;i<P.length;i++)if(s<=P[i][0]){const [a,ra]=P[i-1],[b,rb]=P[i];return ra+(rb-ra)*(s-a)/(b-a)}return P[P.length-1][1]}
+function torsoShape(J,p,front,cls){const C=torsoC(J,p),L=[],R=[],P=front?PROFF:PROF;
+ for(let i=0;i<=14;i++){const s=i/14,q=quadPt(J.H,C,J.S,s),e=quadPt(J.H,C,J.S,Math.min(1,s+.02)),f=quadPt(J.H,C,J.S,Math.max(0,s-.02));
+  const tx=e[0]-f[0],ty=e[1]-f[1],l=Math.hypot(tx,ty)||1,n=[ty/l,-tx/l],r=prof(P,s);L.push(add(q,n,r));R.push(add(q,n,-r))}
+ return `<path d="M${L.map(pt).join('L')}L${R.reverse().map(pt).join('L')}Z" class="${cls}"/><circle cx="${f1(J.H[0])}" cy="${f1(J.H[1])}" r="${P[0][1]}" class="${cls}"/><circle cx="${f1(J.S[0])}" cy="${f1(J.S[1])}" r="${P[P.length-1][1]}" class="${cls}"/>`}
+function legS(J,s,cls,front){const fd=[J['toe'+s][0]-J['ankle'+s][0],J['toe'+s][1]-J['ankle'+s][1]],fl=Math.hypot(fd[0],fd[1])||1;const heel=add(J['ankle'+s],[fd[0]/fl,fd[1]/fl],front?-1:-4);
+ return taper(J['H'+s],J['knee'+s],7.2,5.2,cls)+taper(J['knee'+s],J['ankle'+s],5.4,3.6,cls)+taper(heel,J['toe'+s],4,2.6,cls)}
+function armS(J,s,cls,p){const hand=add(J['wrist'+s],dir(p['a'+s][1]),3);
+ return taper(J['S'+s],J['elbow'+s],5.4,4,cls)+taper(J['elbow'+s],J['wrist'+s],4,3,cls)+`<circle cx="${f1(hand[0])}" cy="${f1(hand[1])}" r="4.3" class="${cls}"/>`}
+function dots(J,s){return ['knee','ankle','elbow'].map(k=>`<circle cx="${f1(J[k+s][0])}" cy="${f1(J[k+s][1])}" r="1.7" class="jd"/>`).join('')}
 function muscles(ex,J,p,which,w,show){if(!show)return '';let o='';const op=(.45+.55*w).toFixed(2);
  for(const [role,cls] of [['s','ms'],['a','ma']])for(const m of ex.mu[role]){const [id,lb]=m.split(':');const M=MU[id];
   for(const part of M.p){const isTo=part[0]=='to';if(which=='to'&&!isTo)continue;if(which!='to'&&isTo)continue;
    const sides=lb?[lb]:['N','F'];for(const s of sides){if(which!='to'&&s!=which)continue;const mp=musclePath(J,p,part,s);
-    o+=`<path d="${mp.d}" class="st ${cls}" stroke-width="${mp.w+5}" opacity="${(op*.28).toFixed(2)}"/><path d="${mp.d}" class="st ${cls}" stroke-width="${mp.w}" opacity="${op}"/>`}}}
+    o+=`<path d="${mp.d}" class="st ${cls}" stroke-width="${mp.w+5}" opacity="${(op*.25).toFixed(2)}"/><path d="${mp.d}" class="st ${cls}" stroke-width="${mp.w}" opacity="${op}"/>`}}}
  return o}
 function props(ex,J0,J){const pr=ex.pr||{};let o='';
  if(pr.mat)o+=`<rect x="22" y="30" width="196" height="132" rx="10" class="bx" opacity=".35"/>`;
@@ -436,13 +451,13 @@ function props(ex,J0,J){const pr=ex.pr||{};let o='';
 function figure(ex,p,w,opt={}){const J=placed(ex,p);const J0=(ex._k||[]).map(k=>placed(ex,k));const sm=opt.muscles!==false;let o=props(ex,J0,J);
  if(opt.ghost){const G0=placed(ex,opt.ghost);o+=`<g opacity=".9">${leg(G0,'N','gh')}${limb(G0,'N','gh')}${line(G0.H,G0.S,'gh',16)}<circle cx="${f1(G0.C[0])}" cy="${f1(G0.C[1])}" r="9" class="gh" stroke-width="3"/></g>`}
  const strap=(ex.pr||{}).strap,band=(ex.pr||{}).band;
- o+=leg(J,'F','bf')+limb(J,'F','bf')+muscles(ex,J,p,'F',w,sm);
- const C=torsoC(J,p);
- if(ex.v=='front'){o+=line(J.HF,J.HN,'bn',13)+line(J.SF,J.SN,'bn',12)}
- o+=`<path d="M${f1(J.H[0])} ${f1(J.H[1])}Q${f1(C[0])} ${f1(C[1])} ${f1(J.S[0])} ${f1(J.S[1])}" class="bn" stroke-width="${ex.v=='front'?22:19}"/>`;
- o+=line(J.S,add(J.S,dir(p.h),6),'bn',8)+`<circle cx="${f1(J.C[0])}" cy="${f1(J.C[1])}" r="10" class="hd"/>`;
+ const fr=ex.v=='front';
+ o+=legS(J,'F','sf',fr)+armS(J,'F','sf',p)+muscles(ex,J,p,'F',w,sm);
+ o+=torsoShape(J,p,fr,'sn')+taper(J.S,add(J.S,dir(p.h),8),4.6,4,'sn');
+ const hc=J.C;o+=`<circle cx="${f1(hc[0])}" cy="${f1(hc[1])}" r="10.5" class="sn"/>`;
+ if(!fr){const e=add(add(hc,dir(p.h+90),5.5),dir(p.h),1.5);o+=`<circle cx="${f1(e[0])}" cy="${f1(e[1])}" r="1.6" class="jd"/>`;const nz=add(hc,dir(p.h+90),10);o+=`<circle cx="${f1(nz[0])}" cy="${f1(nz[1])}" r="2.4" class="sn"/>`}
  o+=muscles(ex,J,p,'to',w,sm);
- o+=leg(J,'N','bn')+muscles(ex,J,p,'N',w,sm)+limb(J,'N','bn');
+ o+=legS(J,'N','sn',fr)+muscles(ex,J,p,'N',w,sm)+armS(J,'N','sn',p)+dots(J,'N');
  if(strap)o+=line(J[strap[0]],J[strap[1]],'pr',3);
  if(band)o+=line(J[band[0]],J[band[1]],'pr ms',4).replace('class="pr ms"','class="pr" style="stroke:var(--red)"');
  if(opt.arrow){const [a,b]=opt.arrow;const A=a,B=b;const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1];const L=Math.hypot(dx,dy)||1;
@@ -579,8 +594,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  if(t.dataset.p){const c=t.dataset.p;if(c=='close')pClose();else if(c=='again'){const id=P.r.id;play(id)}else if(c=='toggle'){P.run=!P.run;$('#ppbtn').textContent=P.run?'❚❚':'▶'}else if(c=='next')pSet(P.i+1);else if(c=='prev')pSet(P.i-1);return}});
 document.addEventListener('input',e=>{if(e.target.id=='q'){fQ=e.target.value;fillLib()}});
 document.addEventListener('keydown',e=>{if(!P)return;if(e.key=='Escape')pClose();if(P.phase=='done')return;if(e.key==' '){e.preventDefault();P.run=!P.run;const b=$('#ppbtn');if(b)b.textContent=P.run?'❚❚':'▶'}if(e.key=='ArrowRight')pSet(P.i+1);if(e.key=='ArrowLeft')pSet(P.i-1)});
-//sheet
-window.__sheet=()=>Object.keys(E).map(id=>`<div style="display:inline-block;width:300px;margin:4px;font:12px sans-serif"><b>${id}</b><div style="display:flex"><div style="width:150px;background:#eef1f5">${staticFig(id,'start')}</div><div style="width:150px;background:#eef1f5">${staticFig(id,'end')}</div></div></div>`).join('');
 render();
 }
 </script>
