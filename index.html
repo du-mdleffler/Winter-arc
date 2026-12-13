@@ -76,7 +76,7 @@ section.blk{padding-top:48px}
 .sh p{margin:6px 0 0;color:var(--mute);max-width:60ch}
 .grid{display:grid;gap:16px}
 .rg{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
-.eg{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}@media(max-width:600px){.eg,.rg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ec h3,.rc h3{font-size:15px}.ec .mu{display:none}.rc .bd,.ec .bd{padding:10px 12px 12px}}
+.eg{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}@media(max-width:600px){.eg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ec h3,.rc h3{font-size:15px}.ec .mu{display:none}.rc .bd,.ec .bd{padding:10px 12px 12px}}
 .rc{background:var(--card);border-radius:20px;border:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s}
 .rc:hover{transform:translateY(-2px)}
 .rc .stage{border-radius:0;--stage:var(--tone)}
@@ -158,6 +158,7 @@ ol.how li::before{content:counter(h);width:28px;height:28px;border-radius:50%;ba
 .donebox h2{font-size:44px;margin:12px 0}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:80;display:none}
 footer{padding:40px 0 20px;color:var(--mute);font-size:14px}
+@media(max-width:600px){.rg{grid-template-columns:minmax(0,1fr);gap:10px}.rc{flex-direction:row;align-items:center;border-radius:16px}.rc .stage{width:42%;flex:none;align-self:stretch;display:flex;align-items:center}.rc .stage .anim{width:100%}.rc .bd{padding:12px 14px}.rc h3{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.rc{transition:none}}
 </style>
 </head>
@@ -369,15 +370,15 @@ const E={
 E.ninety.kf=[{t:-90,h:-90,lN:[-25,85,0],lF:[-155,95,180],aN:[70,95],aF:[110,85]},{t:-100,h:-96,lN:[15,160,180],lF:[-70,70,0],aN:[70,95],aF:[110,85]}];
 /* ================= ROUTINES ================= */
 const RT=[
- {id:'morning',n:'Morning wake-up',w:'Morning',tone:'morning',d:'Ease out of sleep: breathe, mobilise the spine, open the hips and switch on the glutes.',it:[['breathing',60],['cat-cow',60],['t-rot',60,1],['wgs',80,1],['deep-squat',45],['arm-circles',40],['side-bend',50,1],['glute-bridge',45]]},
- {id:'pre-erg',n:'Before the erg & water',w:'Pre-session',tone:'pre',d:'Hips, hamstrings, glutes, thoracic spine and shoulders ready for the catch.',it:[['leg-swing-fb',50,1],['leg-swing-lat',50,1],['wgs',80,1],['inchworm',50],['sl-rdl',60,1],['glute-bridge',45],['band-walk',40],['t-rot',60,1],['wall-slide',40]]},
- {id:'pre-run',n:'Before a run',w:'Pre-session',tone:'pre',d:'Ankles, calves and hips ready for impact.',it:[['leg-swing-fb',50,1],['leg-swing-lat',50,1],['ankle-rock',60,1],['sl-rdl',60,1],['glute-bridge',40],['inchworm',45]]},
- {id:'pre-gym',n:'Before lifting',w:'Pre-session',tone:'pre',d:'Groove the hinge and squat, activate the glutes and set the shoulders.',it:[['inchworm',50],['wgs',80,1],['deep-squat',45],['glute-bridge',45],['band-walk',40],['wall-slide',40],['t-rot',60,1]]},
- {id:'post-erg',n:'After the erg & water',w:'Post-session',tone:'post',d:'Restore what rowing shortens: hamstrings, hip flexors, glutes, lower back and lats.',it:[['ham-strap',90,1],['hk-hipflex',90,1],['fig4',90,1],['child',60],['knees-chest',45],['door-lat',60,1],['thread-needle',60,1]]},
- {id:'post-run',n:'After a run',w:'Post-session',tone:'post',d:'Calves, quads, hamstrings, hip flexors and glutes after impact.',it:[['calf-straight',80,1],['calf-bent',80,1],['quad-stand',80,1],['ham-step',80,1],['hk-hipflex',80,1],['pigeon',100,1]]},
- {id:'post-gym',n:'After lifting',w:'Post-session',tone:'post',d:'Open the chest and lats, release the hips and glutes.',it:[['pec-door',60,1],['door-lat',60,1],['couch',90,1],['fig4',90,1],['child',60],['ham-strap',90,1]]},
- {id:'evening',n:'Evening wind-down',w:'Evening',tone:'evening',d:'Slow, floor-based stretches and long exhales to prepare for sleep.',it:[['breathing',120],['cat-cow',60],['open-book',80,1],['pigeon',120,1],['ham-strap',90,1],['knees-chest',60],['legs-wall',120]]},
- {id:'recovery',n:'Recovery day: deep mobility',w:'Rest days',tone:'recovery',d:'A longer, unhurried session for rest and recovery days.',it:[['breathing',120],['cat-cow',60],['ninety',60],['pigeon',120,1],['couch',120,1],['open-book',80,1],['deep-squat',60],['ham-strap',90,1],['dead-bug',60],['child',60]]}
+ {id:'morning',cv:'cat-cow',n:'Morning wake-up',w:'Morning',tone:'morning',d:'Ease out of sleep: breathe, mobilise the spine, open the hips and switch on the glutes.',it:[['breathing',60],['cat-cow',60],['t-rot',60,1],['wgs',80,1],['deep-squat',45],['arm-circles',40],['side-bend',50,1],['glute-bridge',45]]},
+ {id:'pre-erg',cv:'wgs',n:'Before the erg & water',w:'Pre-session',tone:'pre',d:'Hips, hamstrings, glutes, thoracic spine and shoulders ready for the catch.',it:[['leg-swing-fb',50,1],['leg-swing-lat',50,1],['wgs',80,1],['inchworm',50],['sl-rdl',60,1],['glute-bridge',45],['band-walk',40],['t-rot',60,1],['wall-slide',40]]},
+ {id:'pre-run',cv:'ankle-rock',n:'Before a run',w:'Pre-session',tone:'pre',d:'Ankles, calves and hips ready for impact.',it:[['leg-swing-fb',50,1],['leg-swing-lat',50,1],['ankle-rock',60,1],['sl-rdl',60,1],['glute-bridge',40],['inchworm',45]]},
+ {id:'pre-gym',cv:'deep-squat',n:'Before lifting',w:'Pre-session',tone:'pre',d:'Groove the hinge and squat, activate the glutes and set the shoulders.',it:[['inchworm',50],['wgs',80,1],['deep-squat',45],['glute-bridge',45],['band-walk',40],['wall-slide',40],['t-rot',60,1]]},
+ {id:'post-erg',cv:'ham-strap',n:'After the erg & water',w:'Post-session',tone:'post',d:'Restore what rowing shortens: hamstrings, hip flexors, glutes, lower back and lats.',it:[['ham-strap',90,1],['hk-hipflex',90,1],['fig4',90,1],['child',60],['knees-chest',45],['door-lat',60,1],['thread-needle',60,1]]},
+ {id:'post-run',cv:'calf-straight',n:'After a run',w:'Post-session',tone:'post',d:'Calves, quads, hamstrings, hip flexors and glutes after impact.',it:[['calf-straight',80,1],['calf-bent',80,1],['quad-stand',80,1],['ham-step',80,1],['hk-hipflex',80,1],['pigeon',100,1]]},
+ {id:'post-gym',cv:'pec-door',n:'After lifting',w:'Post-session',tone:'post',d:'Open the chest and lats, release the hips and glutes.',it:[['pec-door',60,1],['door-lat',60,1],['couch',90,1],['fig4',90,1],['child',60],['ham-strap',90,1]]},
+ {id:'evening',cv:'breathing',n:'Evening wind-down',w:'Evening',tone:'evening',d:'Slow, floor-based stretches and long exhales to prepare for sleep.',it:[['breathing',120],['cat-cow',60],['open-book',80,1],['pigeon',120,1],['ham-strap',90,1],['knees-chest',60],['legs-wall',120]]},
+ {id:'recovery',cv:'pigeon',n:'Recovery day: deep mobility',w:'Rest days',tone:'recovery',d:'A longer, unhurried session for rest and recovery days.',it:[['breathing',120],['cat-cow',60],['ninety',60],['pigeon',120,1],['couch',120,1],['open-book',80,1],['deep-squat',60],['ham-strap',90,1],['dead-bug',60],['child',60]]}
 ];
 const TONE={morning:['#ffe3b8','#a35b00'],pre:['#d6e6ff','#1d5fd1'],post:['#ffd9df','#c8102e'],evening:['#e2dcfb','#5b3fc4'],recovery:['#d3efe6','#127a5b']};
 /* ================= FIGURE ENGINE ================= */
@@ -480,7 +481,7 @@ const uniq=a=>[...new Set(a)];
 const KEYL=`<div class="key"><span><i style="background:var(--red)"></i>Stretched</span><span><i style="background:var(--blue)"></i>Working</span></div>`;
 /* ================= VIEWS ================= */
 function suggest(){const h=new Date().getHours();return h<11?'morning':h<17?'pre-erg':h<20?'post-erg':'evening'}
-function rCard(r){const [bg,ink]=TONE[r.tone];return `<a class="rc" href="#r-${r.id}" style="--tone:${bg};--toneInk:${ink}">${anim(r.it.find(x=>E[x[0]].ty!='Breathing')[0])}<div class="bd"><span class="when">${r.w}</span><h3 style="margin-top:4px">${r.n}</h3><div class="meta"><span>${rTime(r)} min</span><span>${r.it.length} exercises</span></div></div></a>`}
+function rCard(r){const [bg,ink]=TONE[r.tone];return `<a class="rc" href="#r-${r.id}" style="--tone:${bg};--toneInk:${ink}">${anim(r.cv)}<div class="bd"><span class="when">${r.w}</span><h3 style="margin-top:4px">${r.n}</h3><div class="meta"><span>${rTime(r)} min</span><span>${r.it.length} exercises</span></div></div></a>`}
 function eCard(id){const ex=E[id];return `<a class="ec" href="#ex-${id}">${anim(id)}<div class="bd"><span class="mute" style="font-size:12px;font-weight:800">${ex.ty} · ${ex.dose}</span><h3>${ex.n}</h3><div class="mu">${muPills(ex)}</div></div></a>`}
 function home(){const s=RT.find(r=>r.id==suggest());const feat='wgs';
  return `<section class="hero"><div class="wrap"><div>
