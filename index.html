@@ -136,6 +136,10 @@ ol.how li::before{content:counter(h);width:28px;height:28px;border-radius:50%;ba
 /* player */
 .player{position:fixed;inset:0;z-index:60;background:var(--navy);color:#fff;display:none;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
 .player.on{display:flex}
+.player{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ring svg{width:100%;height:100%}
+.pctl svg{width:22px;height:22px;fill:currentColor}
+@media(max-width:820px){.pmain{flex:none;display:flex;flex-direction:column;gap:12px}.player .stage{max-height:none;flex:none}.player .stage svg{max-height:34vh}.pname{font-size:26px}.pcue{font-size:16px;margin-top:4px}.ring{width:92px;height:92px}.ring .tv{font-size:28px}.pinfo .row{margin-top:10px}.pctl{margin-top:10px}.pctl button{width:54px;height:54px}.pctl button.pp{width:64px;height:64px}.banner{margin-top:8px}.next{margin-top:10px}}
 .pbar{display:flex;gap:4px}
 .pbar i{flex:1;height:4px;border-radius:2px;background:#ffffff30;overflow:hidden}
 .pbar i b{display:block;height:100%;background:#fff;width:0}
@@ -718,7 +722,7 @@ function restDraw(){let el=$('#rest');if(!RTm){if(el)el.remove();return}
  if(left<=0&&!RTm.buzz){RTm.buzz=1;try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}}
 setInterval(()=>{if(RTm)restDraw()},250);
 /* ================= PLAYER ================= */
-let P=null;
+let P=null;const IC_PAUSE='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',IC_PLAY='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
 function play(id){const r=RT.find(x=>x.id==id);P={r,i:0,phase:'prep',left:4,run:true,last:performance.now()};$('#player').classList.add('on');document.body.style.overflow='hidden';pRender();pLoop()}
 function pClose(){P=null;$('#player').classList.remove('on');$('#player').innerHTML='';document.body.style.overflow=''}
 function pSet(i){if(i<0)i=0;if(i>=P.r.it.length){pDone();return}P.i=i;P.phase='prep';P.left=4;pRender()}
@@ -733,7 +737,7 @@ function pRender(){const el=$('#player');if(!P)return;const r=P.r;
  <div class="row"><div class="ring"><svg viewBox="0 0 120 120" width="130" height="130"><circle cx="60" cy="60" r="52" stroke="#ffffff22" stroke-width="10" fill="none"/><circle id="pring" cx="60" cy="60" r="52" stroke="#ff3550" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="tv" id="ptime">${total}</div></div>
  <div><div id="pphase" style="font-weight:800">${x[2]?'Both sides':''}</div><div style="color:#c3cfe4;font-size:14px;margin-top:4px">${ex.dose}</div><div class="key" style="margin-top:10px">${KEYL.replace('<div class="key">','').replace(/<\/div>$/,'')}</div></div></div>
  <div id="pban"></div>
- <div class="pctl"><button data-p="prev" aria-label="Previous exercise">⏮</button><button class="pp" data-p="toggle" aria-label="Pause or play" id="ppbtn">${P.run?'❚❚':'▶'}</button><button data-p="next" aria-label="Next exercise">⏭</button></div>
+ <div class="pctl"><button data-p="prev" aria-label="Previous exercise"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pp" data-p="toggle" aria-label="Pause or play" id="ppbtn">${P.run?IC_PAUSE:IC_PLAY}</button><button data-p="next" aria-label="Next exercise"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
  <div class="next">${nx?`Up next: ${E[nx[0]].n}`:'Last exercise'}</div></div></div>`;
  hook();pUpdate()}
 function pUpdate(){if(!P||P.phase=='done')return;const x=P.r.it[P.i],ex=E[x[0]];const total=x[1];
@@ -766,9 +770,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  if(t.dataset.ft){fType=t.dataset.ft;document.querySelectorAll('[data-ft]').forEach(b=>b.classList.toggle('on',b==t));fillLib();return}
  if(t.dataset.c){const c=t.dataset.c;if(c=='pause')paused=!paused;if(c=='slow')exSpeed=exSpeed<1?1:.4;if(c=='mu')showMu=!showMu;if(c=='mirror')exMirror=!exMirror;
   const y=scrollY;const id=location.hash.slice(4);$('#app').innerHTML=exercise(id)+`<footer class="wrap">Stop any exercise that causes sharp or pinching pain. Learn new lifts with light weights first. Your progress is saved in this browser only.</footer>`;hook();scrollTo(0,y);return}
- if(t.dataset.p){const c=t.dataset.p;if(c=='close')pClose();else if(c=='again'){const id=P.r.id;play(id)}else if(c=='toggle'){P.run=!P.run;$('#ppbtn').textContent=P.run?'❚❚':'▶'}else if(c=='next')pSet(P.i+1);else if(c=='prev')pSet(P.i-1);return}});
+ if(t.dataset.p){const c=t.dataset.p;if(c=='close')pClose();else if(c=='again'){const id=P.r.id;play(id)}else if(c=='toggle'){P.run=!P.run;$('#ppbtn').innerHTML=P.run?IC_PAUSE:IC_PLAY}else if(c=='next')pSet(P.i+1);else if(c=='prev')pSet(P.i-1);return}});
 document.addEventListener('input',e=>{if(e.target.id=='q'){fQ=e.target.value;fillLib()}if(e.target.dataset.kg){st.kg=st.kg||{};st.kg[e.target.dataset.kg]=e.target.value.slice(0,8);save()}});
-document.addEventListener('keydown',e=>{if(!P)return;if(e.key=='Escape')pClose();if(P.phase=='done')return;if(e.key==' '){e.preventDefault();P.run=!P.run;const b=$('#ppbtn');if(b)b.textContent=P.run?'❚❚':'▶'}if(e.key=='ArrowRight')pSet(P.i+1);if(e.key=='ArrowLeft')pSet(P.i-1)});
+document.addEventListener('keydown',e=>{if(!P)return;if(e.key=='Escape')pClose();if(P.phase=='done')return;if(e.key==' '){e.preventDefault();P.run=!P.run;const b=$('#ppbtn');if(b)b.innerHTML=P.run?IC_PAUSE:IC_PLAY}if(e.key=='ArrowRight')pSet(P.i+1);if(e.key=='ArrowLeft')pSet(P.i-1)});
 render();
 }
 </script>
